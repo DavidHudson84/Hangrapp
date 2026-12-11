@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hangr Marketing: done-for-you marketing for dry cleaners</title>
+<meta name="description" content="Posts, local blog posts, customer texts and emails, posters and a monthly SEO audit for Australian dry cleaners. You approve everything; the monthly report shows what it brought in.">
+<link rel="canonical" href="https://hangr.au/marketing/">
+<meta name="theme-color" content="#16202E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hangr.au/marketing/">
+<meta property="og:title" content="Hangr Marketing: Acquire. Engage. Market.">
+<meta property="og:description" content="Done-for-you marketing for dry cleaners, run by people who run one.">
+<meta property="og:image" content="https://hangr.au/assets/og.png">
+<link rel="icon" type="image/png" href="/assets/hangr-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16202E;      /* page background */
+    --navy-2:#1D2A39;    /* raised cards / bands */
+    --navy-3:#26374A;    /* hover / lifted */
+    --cloud:#F4F0E7;     /* primary light text */
+    --cloud-2:#FAF8F2;
+    --muted:#A7B0BC;     /* muted light text */
+    --gold:#B0894F;
+    --gold-bright:#C99C5B;
+    --line:rgba(244,240,231,0.13);
+    --tint:rgba(176,137,79,0.14);
+    --r:14px;
+    --maxw:1140px;
+    --pad:clamp(20px,5vw,56px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--navy);color:var(--cloud);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.04;letter-spacing:-0.015em;font-weight:700;color:var(--cloud)}
+  a{color:inherit}
+  ::selection{background:var(--gold);color:var(--navy)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+  .section{padding:clamp(64px,9vw,120px) 0}
+  .band{background:var(--navy-2)}
+  .eyebrow{font-family:"Space Mono",monospace;font-size:11.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--gold)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:none;font-family:"Inter";font-weight:600;font-size:16px;background:var(--gold);color:var(--navy);padding:15px 26px;border-radius:100px;transition:transform .18s,background .18s;text-decoration:none}
+  .btn:hover{background:var(--gold-bright);transform:translateY(-2px)}
+  .btn:focus-visible{outline:3px solid var(--cloud);outline-offset:3px}
+  .btn .arw{transition:transform .18s}
+  .btn:hover .arw{transform:translateX(4px)}
+  .btn-ghost{background:transparent;color:var(--cloud);border:1.5px solid rgba(244,240,231,.4)}
+  .btn-ghost:hover{background:var(--cloud);color:var(--navy);border-color:var(--cloud)}
+  .btn-lg{padding:18px 32px;font-size:18px}
+
+  /* logo */
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo .word{font-family:"Playfair Display",serif;font-weight:700;font-size:23px;letter-spacing:-0.02em;color:var(--cloud)}
+  .logo .word b{color:var(--gold);font-weight:700}
+  .logo svg.mark{width:34px;height:auto;display:block}
+  .logo .wordblock{display:flex;flex-direction:column;line-height:1}
+  .logo .tagline{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:5px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(22,32,46,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{cursor:pointer;background:none;border:none}
+  .nav-links{display:flex;align-items:center;gap:4px}
+  .nav-links button.link{background:none;border:none;font-family:"Inter";font-size:15px;font-weight:500;color:var(--muted);cursor:pointer;padding:9px 14px;border-radius:8px;transition:color .15s,background .15s}
+  .nav-links button.link:hover{color:var(--cloud);background:var(--navy-2)}
+  .nav-links button.link.active{color:var(--cloud);font-weight:600}
+  .nav-cta{margin-left:8px}
+  .burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
+  .burger span{width:24px;height:2px;background:var(--cloud);border-radius:2px}
+  @media(max-width:880px){
+    .nav-links{position:fixed;inset:72px 0 auto 0;background:var(--navy);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 20px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s}
+    .nav-links.open{transform:translateY(0)}
+    .nav-links button.link{text-align:left;padding:14px 6px;font-size:17px;border-radius:0;border-bottom:1px solid var(--line)}
+    .nav-cta{margin:14px 0 0}.nav-cta .btn{width:100%;justify-content:center}
+    .burger{display:flex}
+  }
+
+  /* pages + reveal */
+  .page{display:none}
+  .page.show{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+  .rv.in{opacity:1;transform:none}
+
+  /* hero */
+  .hero{padding-top:clamp(48px,7vw,84px)}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .hero h1{font-size:clamp(48px,7.6vw,92px);font-weight:900;letter-spacing:-0.035em;line-height:.98}
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:900}
+  .hero .sub{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:36ch;margin:24px 0 32px}
+  .hero-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .hero-cta .fine{font-size:13px;color:var(--muted)}
+  .hero-cta .fine b{color:var(--cloud);font-weight:600}
+
+  .hero-vis{position:relative;aspect-ratio:1/1.05;display:flex;align-items:center;justify-content:center}
+  .rail{position:absolute;top:6%;left:2%;right:2%;height:2.5px;background:var(--muted);border-radius:2px;opacity:.5}
+  .rail::before,.rail::after{content:"";position:absolute;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--muted);opacity:.7}
+  .rail::before{left:0}.rail::after{right:0}
+  .garment{width:72%;aspect-ratio:1/1.28;background:linear-gradient(158deg,var(--navy-2) 0%,var(--navy-3) 100%);border:1px solid var(--line);border-radius:16px 16px 58px 58px/16px 16px 32px 32px;position:relative;margin-top:6%;box-shadow:0 34px 66px -32px rgba(0,0,0,.55);overflow:hidden}
+  .garment .hook{position:absolute;top:-12%;left:50%;transform:translateX(-50%);width:56%;color:var(--gold)}
+  .garment .plastic{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.06),transparent 42%)}
+  .garment .no{position:absolute;bottom:28px;left:0;right:0;text-align:center;color:var(--cloud)}
+  .garment .no small{font-size:10px;letter-spacing:.24em;opacity:.55;display:block;text-transform:uppercase}
+  .garment .no span{font-family:"Playfair Display",serif;font-weight:700;font-size:30px;color:var(--gold);display:block;margin-top:2px}
+  .chip{position:absolute;bottom:5%;right:-3%;background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 22px 44px -22px rgba(0,0,0,.5);display:flex;gap:12px;align-items:center;max-width:236px}
+  .chip .dot{width:38px;height:38px;border-radius:10px;background:var(--tint);display:grid;place-items:center;flex-shrink:0}
+  .chip .dot svg{width:20px;color:var(--gold)}
+  .chip p{font-size:13px;line-height:1.35;font-weight:500;color:var(--cloud)}
+  .chip small{font-size:11px;color:var(--gold);display:block;margin-top:3px;letter-spacing:.02em}
+
+  .conveyor{position:relative;height:26px;margin-top:clamp(48px,7vw,80px);border-top:2px solid var(--line);display:flex;justify-content:space-around}
+  .conveyor i{width:12px;height:16px;border:2px solid var(--line);border-top:none;border-radius:0 0 8px 8px;transform:translateY(-1px)}
+
+  /* section head */
+  .head{max-width:62ch;margin-bottom:clamp(34px,5vw,54px)}
+  .head h2{font-size:clamp(32px,4.6vw,54px);margin:16px 0 0;font-weight:900}
+  .head p.lede{font-size:clamp(16px,1.8vw,19px);color:var(--muted);margin-top:18px;max-width:56ch}
+
+  /* pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .pillar{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;position:relative;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .pillar:hover{transform:translateY(-5px);box-shadow:0 26px 48px -28px rgba(0,0,0,.5);border-color:rgba(176,137,79,.4)}
+  .pillar .pn{font-family:"Space Mono",monospace;font-size:11.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .pillar h3{font-size:34px;font-weight:900;margin:10px 0 2px;letter-spacing:-0.02em}
+  .pillar .out{font-family:"Playfair Display",serif;font-style:italic;font-size:19px;color:var(--gold);margin-bottom:16px}
+  .pillar p{font-size:15px;color:var(--muted);line-height:1.55}
+  .pillar .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .pillar .tags span{font-size:12px;color:var(--cloud);background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:5px 11px}
+
+  /* problem */
+  .problem-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,60px);align-items:start}
+  .problem .body{font-family:"Playfair Display",serif;font-size:clamp(24px,3vw,34px);line-height:1.25;max-width:18ch;font-weight:600;color:var(--cloud)}
+  .problem .para{font-size:clamp(16px,1.7vw,18.5px);color:var(--muted);max-width:52ch}
+  .problem .para strong{color:var(--cloud);font-weight:600}
+  .problem .kicker{margin-top:22px;font-size:16px;color:var(--gold);font-weight:600}
+
+  /* operators */
+  .op-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,64px);align-items:center}
+  .op-grid h2{font-size:clamp(30px,4.2vw,48px);font-weight:900}
+  .op-grid p{color:var(--muted);margin-top:20px;font-size:clamp(16px,1.7vw,18.5px);max-width:50ch}
+  .op-grid p.name{color:var(--cloud);font-weight:600;font-family:"Playfair Display",serif;font-style:italic;font-size:18px;margin-top:26px}
+  .op-photo{aspect-ratio:4/5;border-radius:var(--r);background:repeating-linear-gradient(135deg,#232f3d 0 22px,#1c2734 22px 44px);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
+  .op-photo .op-img{width:100%;height:100%;object-fit:cover;object-position:center 26%;display:block}
+  .op-photo .ph{text-align:center;color:#5f6a78}
+  .op-photo .ph svg{width:64px;opacity:.7}
+  .op-photo .ph small{display:block;font-size:11px;letter-spacing:.14em;margin-top:12px;text-transform:uppercase}
+  .op-photo .tag{position:absolute;left:14px;bottom:14px;background:var(--gold);color:var(--navy);font-size:11px;font-weight:600;padding:6px 11px;border-radius:6px;letter-spacing:.03em}
+  .logostrip{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+  .logostrip span{font-family:"Playfair Display",serif;font-weight:600;font-size:15px;color:var(--muted)}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;position:relative}
+  .step .no{font-family:"Playfair Display",serif;font-weight:900;font-size:52px;color:var(--gold);line-height:1;letter-spacing:-0.03em}
+  .step h3{font-size:22px;font-weight:700;margin:14px 0 0}
+  .step p{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.55}
+  .step .time{margin-top:16px;font-size:12.5px;color:var(--cloud);background:var(--tint);display:inline-block;padding:6px 12px;border-radius:20px;font-weight:500}
+
+  /* pricing */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .price{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column;position:relative;color:var(--cloud)}
+  .price h3{font-family:"Space Mono",monospace;font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .price .amt{font-family:"Playfair Display",serif;font-weight:900;font-size:46px;margin-top:14px;letter-spacing:-0.03em;color:var(--cloud)}
+  .price .amt s{font-size:22px;color:var(--muted);font-weight:600;margin-left:6px}
+  .price .amt .mo{font-size:19px;font-weight:600;font-family:"Inter";color:var(--muted)}
+  .price .per{font-size:14px;color:var(--muted);margin-top:2px}
+  .price ul{list-style:none;margin:22px 0 26px;display:flex;flex-direction:column;gap:11px}
+  .price li{font-size:14.5px;display:flex;gap:10px;align-items:flex-start;line-height:1.4;color:var(--cloud)}
+  .price li svg{width:16px;flex-shrink:0;color:var(--gold);margin-top:3px}
+  .price .btn{margin-top:auto;justify-content:center}
+  /* featured = cream card */
+  .price.feat{background:var(--cloud);border-color:var(--cloud);color:var(--navy)}
+  .price.feat h3{color:#5c6672}
+  .price.feat .amt{color:var(--navy)}
+  .price.feat .amt s,.price.feat .amt .mo,.price.feat .per{color:#5c6672}
+  .price.feat li{color:#33404e}
+  .price .flag{position:absolute;top:-11px;left:28px;background:var(--gold);color:var(--navy);font-size:11px;font-weight:600;padding:5px 13px;border-radius:6px;letter-spacing:.03em}
+  .scarcity{margin-top:26px;font-size:14px;color:var(--cloud);background:var(--tint);display:inline-flex;gap:9px;align-items:center;padding:12px 18px;border-radius:8px}
+  .scarcity b{color:var(--gold)}
+
+  /* objections */
+  .objs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .obj{border-top:2px solid var(--gold);padding-top:16px}
+  .obj h3{font-size:17px;font-weight:700}
+  .obj p{font-size:14px;color:var(--muted);margin-top:7px}
+
+  /* final — gold band */
+  .final{background:var(--gold);color:var(--navy);text-align:center}
+  .final h2{font-size:clamp(36px,5.2vw,64px);color:var(--navy);max-width:16ch;margin:16px auto 0;font-weight:900}
+  .final p{color:#3a2f1c;font-size:clamp(16px,1.9vw,19px);margin:20px auto 34px;max-width:44ch}
+  .final .eyebrow{color:var(--navy)}
+  .final .eyebrow::before{background:var(--navy)}
+  .final .btn{background:var(--navy);color:var(--cloud)}
+  .final .btn:hover{background:#0f1620}
+  .final .fine{margin-top:20px;font-size:12.5px;color:#4a3d24}
+
+  /* footer */
+  footer{background:var(--navy-2);border-top:1px solid var(--line);padding:50px 0 34px}
+  .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .foot .fbrand .logo{margin-bottom:12px}
+  .foot .fbrand p{font-size:13.5px;color:var(--muted);max-width:34ch}
+  .foot .fbrand .fam{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:14px}
+  .foot .fcol h4{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .foot .fcol a,.foot .fcol span{display:block;font-size:14px;color:var(--cloud);margin-bottom:8px;text-decoration:none;cursor:pointer}
+  .foot .fcol a:hover{color:var(--gold)}
+  .legal{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* sub-page hero */
+  .subhero{padding:clamp(50px,7vw,86px) 0 clamp(30px,4vw,44px);border-bottom:1px solid var(--line)}
+  .subhero h1{font-size:clamp(38px,5.6vw,66px);font-weight:900;max-width:16ch;margin-top:14px}
+  .subhero p{font-size:clamp(16px,1.9vw,20px);color:var(--muted);max-width:52ch;margin-top:18px}
+
+  /* booking */
+  .book-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,56px);align-items:start}
+  .book-left h2{font-size:clamp(26px,3.4vw,38px);font-weight:900}
+  .book-left ul{list-style:none;margin:26px 0 0;display:flex;flex-direction:column;gap:16px}
+  .book-left li{display:flex;gap:14px;font-size:15.5px;color:var(--cloud)}
+  .book-left li .n{font-family:"Playfair Display",serif;font-weight:700;color:var(--gold);flex-shrink:0}
+  .book-left .quote{margin-top:30px;padding:20px 22px;background:var(--navy-2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;font-family:"Playfair Display",serif;font-style:italic;font-size:17px;color:var(--cloud)}
+  .booker{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 26px 52px -34px rgba(0,0,0,.5)}
+  .booker .bhead{background:var(--navy);color:var(--cloud);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+  .booker .bhead b{font-family:"Playfair Display",serif;font-weight:700;font-size:19px}
+  .booker .bhead .sm{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .booker .bbody{padding:24px}
+  .cal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .cal-top b{font-family:"Playfair Display",serif;font-weight:600;font-size:17px}
+  .cal-top button{background:var(--navy);border:1px solid var(--line);border-radius:7px;width:30px;height:30px;cursor:pointer;font-size:15px;color:var(--cloud)}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal .dow{font-size:10.5px;color:var(--muted);text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:.05em}
+  .cal .day{aspect-ratio:1;border:1px solid var(--line);background:var(--navy);border-radius:8px;font-family:"Inter";font-size:14px;cursor:pointer;color:var(--cloud);transition:all .14s}
+  .cal .day:disabled{color:rgba(167,176,188,.3);cursor:default;background:transparent;border-color:transparent}
+  .cal .day.free:hover{border-color:var(--gold);color:var(--gold)}
+  .cal .day.sel{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+  .slots{margin-top:22px;display:none}
+  .slots.show{display:block;animation:fade .3s}
+  .slots .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+  .slot-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .slot{border:1px solid var(--line);background:var(--navy);border-radius:8px;padding:11px 0;font-size:14px;cursor:pointer;transition:all .14s;color:var(--cloud)}
+  .slot:hover{border-color:var(--gold)}
+  .slot.sel{background:var(--cloud);color:var(--navy);border-color:var(--cloud)}
+  .book-confirm{margin-top:22px}
+  .book-confirm .btn{width:100%;justify-content:center}
+  .book-confirm .btn:disabled{opacity:.4;cursor:default;transform:none}
+  .booked-state{display:none;text-align:center;padding:40px 24px}
+  .booked-state.show{display:block;animation:fade .4s}
+  .booked-state .tick{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 20px}
+  .booked-state .tick svg{width:32px;color:var(--navy)}
+  .booked-state h3{font-size:24px;font-weight:900}
+  .booked-state p{color:var(--muted);margin-top:10px;font-size:15px}
+  .booked-state .conf{margin-top:16px;font-size:13px;color:var(--cloud);background:var(--tint);display:inline-block;padding:8px 14px;border-radius:8px}
+  .mocknote{font-size:11px;color:var(--muted);text-align:center;padding:14px;background:var(--navy);border-top:1px solid var(--line);letter-spacing:.02em}
+
+  @media(max-width:960px){
+    .hero-grid,.op-grid,.problem-grid,.book-grid{grid-template-columns:1fr}
+    .hero-vis{max-width:420px;margin:6px auto 0}
+    .pillars,.steps,.prices,.objs{grid-template-columns:1fr}
+    .op-photo{max-width:420px}
+    .price.feat{order:-1}
+  }
+  @media(max-width:560px){.objs{grid-template-columns:1fr}.slot-row{grid-template-columns:repeat(2,1fr)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+  /* ---- added 11 Dec 2026 ---- */
+  .brand{text-decoration:none}
+  .nav-links a.link{font-family:"Inter";font-size:15px;font-weight:500;color:var(--muted);padding:9px 14px;border-radius:8px;text-decoration:none;transition:color .15s,background .15s}
+  .nav-links a.link:hover{color:var(--cloud);background:var(--navy-2)}
+  @media(max-width:880px){.nav-links a.link{padding:14px 6px;font-size:17px;border-radius:0;border-bottom:1px solid var(--line)}}
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px}
+  .feat .pn{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .feat h3{font-size:22px;margin:10px 0 10px;line-height:1.15}
+  .feat p{font-size:14.5px;color:var(--muted);line-height:1.55}
+  .blog-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,60px);align-items:start}
+  .blog-grid .h2{font-size:clamp(30px,4.2vw,48px);font-weight:900;margin:16px 0 18px}
+  .blog-grid .para{font-size:clamp(16px,1.7vw,18px);color:var(--muted);max-width:58ch}
+  .blog-grid .para.small{font-size:15px;margin-top:20px}
+  .blogsteps{margin:22px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:12px;color:var(--muted);font-size:15.5px;max-width:60ch}
+  .blogsteps li::marker{color:var(--gold);font-family:"Playfair Display",serif;font-weight:700}
+  .blogsteps b{color:var(--cloud)}
+  .post-card{background:var(--cloud);color:var(--navy);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);position:sticky;top:96px}
+  .pc-bar{background:#E6E0D2;padding:11px 16px;font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#5c6672}
+  .pc-body{padding:22px 22px 24px}
+  .pc-body small{font-size:12px;color:var(--gold);font-weight:600}
+  .pc-body h3{color:var(--navy);font-size:24px;margin:8px 0 10px;line-height:1.15}
+  .pc-body p{font-size:14.5px;color:#33404e}
+  .checks{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .checks span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px;background:#E3EDE4;color:#2F6B43}
+  .pc-btns{display:flex;gap:8px;margin-top:18px}
+  .pc-btns span{font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:100px}
+  .pc-btns .b1{background:var(--navy);color:var(--cloud)}
+  .pc-btns .b2{border:1.5px solid #c9c2b2;color:var(--navy)}
+  .draft-note{background:var(--tint);border:1px solid rgba(176,137,79,.45);border-left:4px solid var(--gold);border-radius:10px;padding:16px 20px;font-size:15px;color:var(--cloud);margin-bottom:28px;max-width:76ch}
+  .draft-note b{color:var(--gold)}
+  .draft-tag{position:absolute;top:-11px;right:24px;background:var(--navy);border:1px solid var(--gold);color:var(--gold);font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+  .pfine{margin-top:14px;font-size:13px;color:var(--muted)}
+  .legal a{color:var(--muted)}
+  @media(max-width:960px){.feats,.blog-grid{grid-template-columns:1fr}.post-card{position:static}}
+  @media(min-width:961px) and (max-width:1100px){.feats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- Hangr Marketing landing page. Design and first pricing ideas by Huward (July 2026),
+     brought up to date 11 Dec 2026 with what the service now does. The prices are DRAFT:
+     they are Huward's July figures, not settled. Don't change a figure without David. -->
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/marketing/" aria-label="Hangr Marketing home">
+      <span class="logo">
+        <svg class="mark" viewBox="-2 -8 80 74" fill="none" stroke="#B0894F" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <path d="M22 54V34A6 6 0 1 0 10 34V40"/>
+          <path d="M44 54V22A6 6 0 1 0 32 22V28"/>
+          <path d="M66 54V10A6 6 0 1 0 54 10V16"/>
+        </svg>
+        <span class="wordblock">
+          <span class="word">Hangr<b>.</b></span>
+          <span class="tagline">Marketing</span>
+        </span>
+      </span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a class="link" href="#what">What you get</a>
+      <a class="link" href="#blog">Blog posts</a>
+      <a class="link" href="#how">How it works</a>
+      <a class="link" href="#pricing">Pricing</a>
+      <a class="link" href="/">All of Hangr</a>
+      <span class="nav-cta"><a class="btn" href="/?want=marketing#trial">Book a 30-min call</a></span>
+    </nav>
+    <button class="burger" onclick="document.getElementById('navlinks').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero section">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy rv">
+          <span class="eyebrow">Done-for-you marketing for dry cleaners</span>
+          <h1>Acquire. Engage. <em>Market.</em></h1>
+          <p class="sub">We write your posts, blogs, emails and texts, design your posters and counter cards, and check your website every month. You approve each piece from your phone, and the monthly report shows what it brought in.</p>
+          <div class="hero-cta">
+            <a class="btn btn-lg" href="/?want=marketing#trial">Book a 30-minute call <span class="arw">→</span></a>
+            <span class="fine"><b>No lock-in.</b> Cancel anytime.<br>Run by an operator, not an agency.</span>
+          </div>
+        </div>
+        <div class="hero-vis rv" aria-hidden="true">
+          <div class="rail"></div>
+          <div class="garment">
+            <svg class="hook" viewBox="0 0 60 30" fill="none">
+              <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M30 8c0-3 2-5 4.5-5S39 5 39 7.5"/>
+                <path d="M30 8 6 27h48L30 8Z"/>
+              </g>
+            </svg>
+            <div class="plastic"></div>
+            <div class="no"><small>Ticket</small><span>No. 001</span></div>
+          </div>
+          <div class="chip">
+            <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg></div>
+            <p>4 posts waiting for you<small>approve · change · skip</small></p>
+          </div>
+        </div>
+      </div>
+      <div class="conveyor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">What it's for</span>
+        <h2>Three jobs. One partner.</h2>
+      </div>
+      <div class="pillars">
+        <div class="pillar rv">
+          <span class="pn">01 · Acquire</span>
+          <h3>Get more customers</h3>
+          <p class="out">Be the shop they find first.</p>
+          <p>Local blog posts written for the suburbs you serve, a website audit every month with the fixes ranked, and regular Google and social posts so you show up when someone nearby searches.</p>
+          <div class="tags"><span>Local blog posts</span><span>Monthly SEO audit</span><span>Google posts</span></div>
+        </div>
+        <div class="pillar rv">
+          <span class="pn">02 · Engage</span>
+          <h3>Keep more customers</h3>
+          <p class="out">Turn one-off jobs into regulars.</p>
+          <p>Texts and emails to the customers already in your POS: a nudge when someone's overdue, a thank-you after a good review, a seasonal offer for doonas or formal wear. Posters and counter cards so the offer is in the shop too.</p>
+          <div class="tags"><span>SMS</span><span>Customer email</span><span>Review cards</span><span>Posters</span></div>
+        </div>
+        <div class="pillar rv">
+          <span class="pn">03 · Market</span>
+          <h3>Make more money</h3>
+          <p class="out">See where the money actually is.</p>
+          <p>Every text and email campaign holds back 10% of customers who get nothing, so the report can show the extra sales the campaign caused, and what each dollar of marketing returned.</p>
+          <div class="tags"><span>Hold-back results</span><span>Monthly report</span><span>Sales insights</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section band">
+    <div class="wrap">
+      <div class="problem-grid">
+        <div class="rv">
+          <span class="eyebrow">The problem</span>
+          <p class="body">You're flat out running the shop. Marketing's the thing that never gets done.</p>
+        </div>
+        <div class="rv">
+          <p class="para">Your competitor two suburbs over shows up first on Google. You've got thousands of customers in your POS and nobody's texting them. Your website hasn't had a new page in years, and the last agency that took your money sent a report full of "impressions" and no sales.</p>
+          <p class="kicker">That's the whole reason we exist.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="section" id="what">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">What you get</span>
+        <h2>We do the work. You say yes or no.</h2>
+        <p class="lede">All of it runs inside Hangr, the same system we use for Master Dry Cleaners and Dr Drapes. You get your own login to see it, approve it and send us things.</p>
+      </div>
+      <div class="feats">
+        <div class="feat rv">
+          <span class="pn">Approvals</span>
+          <h3>Nothing goes out without your OK</h3>
+          <p>Every post, poster, email and blog lands on your To approve page. Approve it, ask for a change, or skip it. If you'd rather not check each one, switch on standing approval for the kinds you trust us with.</p>
+        </div>
+        <div class="feat rv">
+          <span class="pn">Social</span>
+          <h3>A month of posts, written in your voice</h3>
+          <p>We plan your month around what's on (school formals, winter coats, Christmas trading hours) and write each caption the way your shop talks. Once you approve them they're loaded into SocialPilot and scheduled to Facebook, Instagram and your Google profile.</p>
+        </div>
+        <div class="feat rv">
+          <span class="pn">Canva</span>
+          <h3>Hero posts in your own Canva style</h3>
+          <p>For the posts that need to look sharp, we fill your Canva brand template with the headline and your photo and bring the finished picture straight back onto the post.</p>
+        </div>
+        <div class="feat rv">
+          <span class="pn">Brand kit and designs</span>
+          <h3>Posters and counter cards that match</h3>
+          <p>Your logo, colours and fonts are set up once. From that we make social posts, A4 and A3 offer posters, A6 counter cards, Google review cards with a QR code and price boards, as print-ready PDFs.</p>
+        </div>
+        <div class="feat rv">
+          <span class="pn">Customer email</span>
+          <h3>Emails under your name, to people who asked</h3>
+          <p>Campaigns go out with your logo and your reply-to address. Customers join with a QR code at the counter and confirm by email. Nobody gets more than two a month, and unsubscribing takes one click.</p>
+        </div>
+        <div class="feat rv">
+          <span class="pn">SMS</span>
+          <h3>Texts that bring people back</h3>
+          <p>Welcome texts for new customers, a nudge when a regular is overdue, a Google review ask after a good visit. Capped at two marketing texts a customer a month, and opt-outs are respected automatically.</p>
+        </div>
+        <div class="feat rv">
+          <span class="pn">SEO audit</span>
+          <h3>Your website checked every month</h3>
+          <p>We crawl every page of your site and score it out of 100: titles, speed, mobile, local details, images. You see the score move and the next fixes in order of what matters most.</p>
+        </div>
+        <div class="feat rv">
+          <span class="pn">Monthly report</span>
+          <h3>One page on what it did</h3>
+          <p>On the 2nd of each month you get the report: what went out, who came back, the extra sales against the hold-back, the SEO score and what we're doing next. We add a few lines of our own before it's sent.</p>
+        </div>
+        <div class="feat rv">
+          <span class="pn">Photos and news</span>
+          <h3>Send us what's happening</h3>
+          <p>New machine, a staff member's tenth year, the footy club you sponsor. Drop photos and news in from your phone and it turns up in next month's posts and blogs. Website enquiries show up in the same place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG BUILDER -->
+  <section class="section band" id="blog">
+    <div class="wrap">
+      <div class="blog-grid">
+        <div class="rv">
+          <span class="eyebrow">New: local blog posts</span>
+          <h2 class="h2">Posts that get you found in your suburbs.</h2>
+          <p class="para">Google sends people to the shop that answers their question: "where can I get a wedding dress cleaned in Williamstown", "how do I wash a doona". We write those answers for the services you sell and the suburbs you serve, one post at a time.</p>
+          <ol class="blogsteps">
+            <li><b>Topics.</b> We keep a list of your services, suburbs and keywords, and read your site so we know what you've already written. Five topics are suggested and we pick the best one.</li>
+            <li><b>Draft.</b> Claude writes the post in your brand's voice, with links to the right pages on your site and an FAQ at the end.</li>
+            <li><b>Checked twice.</b> Every draft gets an SEO check (title, description, keywords, headings, length, links, suburbs) and a sameness check against every post we've written for every client. If it's too close to anything, it's rewritten.</li>
+            <li><b>You approve.</b> It lands on your To approve page like everything else.</li>
+            <li><b>Published.</b> On a WordPress site we hand it over ready to paste in. On a site we build, it goes live on its date and the matching Facebook, Instagram and Google posts go with it.</li>
+          </ol>
+          <p class="para small">Posts never quote prices, so nothing goes stale when your price list changes. And you can send us ideas any time: a suburb you want to win, a service that's quiet, a local event you support.</p>
+        </div>
+        <div class="post-card rv" aria-hidden="true">
+          <div class="pc-bar"><span>Blog draft · waiting for you</span></div>
+          <div class="pc-body">
+            <small>Wedding dresses · Williamstown, Altona, Newport</small>
+            <h3>How to look after your wedding dress after the big day</h3>
+            <p>Most stains on a wedding dress don't show for weeks. Sugar from champagne and cake dries clear, then turns brown...</p>
+            <div class="checks">
+              <span class="ok">SEO check 9/10</span>
+              <span class="ok">Sameness: clear</span>
+              <span class="ok">No prices</span>
+            </div>
+            <div class="pc-btns"><span class="b1">Approve</span><span class="b2">Ask for a change</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERATORS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="op-grid">
+        <div class="op-photo rv">
+          <img class="op-img" src="dave.jpg" alt="David Hudson, Hangr Marketing" width="760" height="760">
+          <span class="tag">Master Dry Cleaners · Altona</span>
+        </div>
+        <div class="rv">
+          <span class="eyebrow">Operators, not marketers</span>
+          <h2>We don't read about dry cleaning. We run it.</h2>
+          <p>I'm Dave Hudson. My family's been in dry cleaning for over 75 years, and I've spent my whole career in it: Master Dry Cleaners across four stores, a commercial plant and a restoration division, plus Dr Drapes Curtain Clinic.</p>
+          <p>Hangr Marketing runs our own shops first. Every text, post and report you'd get has been tried on our customers before it reaches yours. I know what makes a cleaning business tick (same-day pressure, PUD runs, insurance work, thin margins), and the US and UK outfits in this space don't.</p>
+          <p class="name">Dave Hudson, Hangr Marketing</p>
+          <div class="logostrip"><span>Master Dry Cleaners</span><span>Dr Drapes</span><span>75+ years in the trade</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section band" id="how">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">How it works</span>
+        <h2>One call. Then it's hands-off.</h2>
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="no">01</div><h3>The call</h3><p>An hour with Dave, one-on-one. He digs into what makes your business work: your point of difference, your best customers, your patch, and where the easy wins are.</p><span class="time">⏱ 1 hour, with Dave</span></div>
+        <div class="step rv"><div class="no">02</div><h3>Setting you up</h3><p>Your brand kit, your stores and services, your suburbs, your website and your POS customer list go in. You get your own login and a setup checklist that ticks itself off as each piece is done.</p><span class="time">⏱ About two weeks</span></div>
+        <div class="step rv"><div class="no">03</div><h3>Every month</h3><p>We draft the month's posts, blogs, emails and texts. You approve them from your phone. They go out on their dates, and the report on the 2nd tells you what they brought in.</p><span class="time">⏱ A few minutes a month from you</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Pricing</span>
+        <h2>Straight pricing. No lock-in.</h2>
+      </div>
+      <div class="draft-note rv">
+        <b>Draft pricing.</b> These are our first ideas and they aren't final. We're settling prices with our first few clients, so treat these as a guide and we'll give you a firm figure on the call.
+      </div>
+      <div class="prices">
+        <div class="price rv">
+          <span class="draft-tag">Draft</span>
+          <h3>The build</h3>
+          <div class="amt">$400 <s>$800</s></div>
+          <div class="per">One-off · founder price</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>Customised website after a 1-hour call with Dave</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>Built around your point of difference</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>Google Business Profile set up</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>Mobile-first and fast</li>
+          </ul>
+          <a class="btn btn-ghost" href="/?want=marketing#trial">Book a call</a>
+        </div>
+        <div class="price feat rv">
+          <span class="flag">The engine · draft</span>
+          <h3>The Engine</h3>
+          <div class="amt">$179<span class="mo">/mo</span></div>
+          <div class="per">Cancel anytime</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>Local SEO, actively managed</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>Google profile management</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>Regular social posting</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>One-page monthly report</li>
+          </ul>
+          <a class="btn" href="/?want=marketing#trial">Book a call</a>
+        </div>
+        <div class="price rv">
+          <span class="draft-tag">Draft</span>
+          <h3>Consulting add-on</h3>
+          <div class="amt"><span style="font-size:26px;font-weight:600;font-family:Inter;color:var(--muted)">from</span> $400<span class="mo">/mo</span></div>
+          <div class="per">Optional · for owners who want us in the business</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>Access to the Hangr operation engine</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>Google reviews</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>SMS target marketing</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>Sales reporting &amp; insights</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>CRM reporting &amp; insights</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-11"/></svg>Monthly reporting + 1-on-1 meetings</li>
+          </ul>
+          <a class="btn btn-ghost" href="/?want=marketing#trial">Book a call</a>
+        </div>
+      </div>
+      <div class="scarcity rv"><b>◉</b> Founder pricing is for our first <b style="margin:0 3px">5–8</b> foundation clients. After that it's full price.</div>
+      <p class="pfine rv">All prices are draft and in Australian dollars. Whether they include GST is settled with the final prices.</p>
+    </div>
+  </section>
+
+  <!-- OBJECTIONS -->
+  <section class="section band">
+    <div class="wrap">
+      <div class="objs">
+        <div class="obj rv"><h3>No lock-in contracts</h3><p>Month-to-month. Leave whenever you like.</p></div>
+        <div class="obj rv"><h3>You sign everything off</h3><p>Nothing goes to your customers or your pages until you've said yes.</p></div>
+        <div class="obj rv"><h3>Your customers stay yours</h3><p>Your list lives in Australia, walled off from every other business, and is never sold or shared.</p></div>
+        <div class="obj rv"><h3>Straight answers</h3><p>If it won't work for your shop, we'll tell you on the first call.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final section">
+    <div class="wrap">
+      <span class="eyebrow">Last thing</span>
+      <h2>Worth a 30-minute call?</h2>
+      <p>No pitch, no pressure. Tell us about your shop and we'll tell you straight whether this is worth it for you.</p>
+      <a class="btn btn-lg" href="/?want=marketing#trial">Book a 30-minute call <span class="arw">→</span></a>
+      <p class="fine">No lock-in · cancel anytime · run by an operator</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="fbrand">
+        <span class="logo">
+          <svg class="mark" viewBox="-2 -8 80 74" fill="none" stroke="#B0894F" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M22 54V34A6 6 0 1 0 10 34V40"/>
+            <path d="M44 54V22A6 6 0 1 0 32 22V28"/>
+            <path d="M66 54V10A6 6 0 1 0 54 10V16"/>
+          </svg>
+          <span class="wordblock">
+            <span class="word">Hangr<b>.</b></span>
+            <span class="tagline">Marketing for Dry Cleaners</span>
+          </span>
+        </span>
+        <p>Marketing for dry cleaners, laundromats and laundries, from people who run one.</p>
+        <p class="fam">Part of Hangr</p>
+      </div>
+      <div class="fcol">
+        <h4>This page</h4>
+        <a href="#what">What you get</a><a href="#blog">Blog posts</a><a href="#how">How it works</a><a href="#pricing">Pricing</a>
+      </div>
+      <div class="fcol">
+        <h4>Hangr</h4>
+        <a href="/">All Hangr products</a><a href="https://ops.hangr.au/demo/">Try the Ops demo</a><a href="/?want=marketing#trial">Book a call</a><a href="mailto:david@hudsongroup.com.au">david@hudsongroup.com.au</a>
+      </div>
+    </div>
+    <div class="legal"><span>&copy; 2026 Hangr · Altona, Victoria</span><a href="/legal.html">Privacy &amp; terms</a></div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+    document.querySelectorAll('#navlinks a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navlinks').classList.remove('open')})});
+  })();
+</script>
+</body>
+</html>

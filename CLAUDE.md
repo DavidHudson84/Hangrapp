@@ -12,6 +12,13 @@ Each business signs up, describes itself in Onboarding, and gets Chat, Problem S
 Claims (Fair Claims Guide), Bill Compare, Training (courses with quizzes and sign-off) and Users.
 
 - **Live:** https://hangr.au (landing page, `index.html`) and https://hangr.au/app/ (the app).
+  Since 11 Dec 2026 the landing page is the front door for **all of Hangr** (Ops, Marketing,
+  Consultant, SameDay, Lab, TrainingDay: a products section and sign-in links at the top, the
+  Consultant detail below it from `#consultant`). The enquiry form has a "What are you interested
+  in?" tick list that rides at the top of the message; `?want=marketing` pre-ticks one.
+  `marketing/index.html` is the Hangr Marketing page (https://hangr.au/marketing/): Huward's July
+  2026 design and **draft** prices ($400/$800 build, $179/mo Engine, from $400/mo consulting).
+  Never change a price figure there without David.
   A push to `main` is a live deploy through GitHub Pages. The repo is **public**.
 - **App:** `app/index.html`, one ~12,000-line file, vanilla JS, no build step.
 - **Backend:** Supabase project `hangr-consultant` (`cntwhojxperdrrufpokl`, Sydney). Auth with

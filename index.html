@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Hangr — an AI consultant for Australian dry cleaners</title>
-<meta name="description" content="Hangr is an AI consultant for Australian dry cleaning operators. Garment claims, complaints, HR, pricing and staff training — and the letters to go with them.">
+<title>Hangr: software and marketing for Australian dry cleaners</title>
+<meta name="description" content="Hangr is six tools for Australian dry cleaners, built inside a working one: Ops for sales, customers and labour, done-for-you Marketing, SameDay driver runs, Lab fabric testing, TrainingDay staff training and Consultant for claims and HR.">
 <link rel="canonical" href="https://hangr.au/">
 <meta name="theme-color" content="#16202E">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hangr.au/">
-<meta property="og:site_name" content="Hangr Consultant">
-<meta property="og:title" content="Hangr — an industry consultant, at your fingertips">
-<meta property="og:description" content="An AI consultant for Australian dry cleaners. Garment claims, complaints, HR, pricing and staff training — and the letters to go with them.">
+<meta property="og:site_name" content="Hangr">
+<meta property="og:title" content="Hangr: software and marketing for Australian dry cleaners">
+<meta property="og:description" content="Sales, customers and labour by store, marketing done for you, driver runs, fabric testing, staff training and an AI consultant. Built by Master Dry Cleaners.">
 <meta property="og:image" content="https://hangr.au/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hangr — an industry consultant, at your fingertips">
-<meta name="twitter:description" content="An AI consultant for Australian dry cleaners. Claims, complaints, HR, pricing and training.">
+<meta name="twitter:title" content="Hangr: software and marketing for Australian dry cleaners">
+<meta name="twitter:description" content="Ops, Marketing, SameDay, Lab, TrainingDay and Consultant, built inside a working dry cleaner.">
 <meta name="twitter:image" content="https://hangr.au/assets/og.png">
 
 <link rel="icon" type="image/png" href="assets/hangr-icon.png">
@@ -171,6 +171,42 @@
     display: flex; align-items: center; gap: 9px;
   }
   .hero-note svg { flex: none; color: var(--accent); }
+
+  .hero h2.h1 { font-size: clamp(34px, 6vw, 50px); max-width: 15ch; }
+  .hero h2.h1 .dot { color: var(--accent); }
+  .hero.sub-hero { padding-top: 56px; }
+
+  /* ---------- Products (added 11 Dec 2026) ---------- */
+  .prods { display: grid; gap: 16px; }
+  @media (min-width: 720px) { .prods { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1040px) { .prods { grid-template-columns: repeat(3, 1fr); } }
+  .prod {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 14px;
+    padding: 24px 22px 22px; display: flex; flex-direction: column; height: 100%;
+  }
+  .prod .pname { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.1; }
+  .prod .pname em { color: var(--accent); font-style: normal; }
+  .prod .pfor { font-family: var(--mono); font-size: 9.5px; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin: 8px 0 12px; }
+  .prod p { color: var(--ink-2); font-size: 14.5px; }
+  .prod ul { margin: 12px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
+  .prod ul li { margin-bottom: 5px; }
+  .prod ul li::marker { color: var(--accent); }
+  .prod .plinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 18px; }
+  .prod .plinks .btn { padding: 8px 14px; font-size: 13.5px; }
+  .prod.star { border-color: var(--accent-edge); background: linear-gradient(160deg, rgba(176,137,79,.10), var(--surface) 55%); }
+  .fit { display: grid; gap: 16px; margin-top: 30px; }
+  @media (min-width: 820px) { .fit { grid-template-columns: repeat(4, 1fr); } }
+  .fit div { border-top: 2px solid var(--accent); padding-top: 14px; }
+  .fit h3 { font-size: 17px; margin-bottom: 6px; }
+  .fit p { font-size: 14px; color: var(--ink-2); }
+  .signin { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .wants { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+  .wants label {
+    display: inline-flex; align-items: center; gap: 7px; font-family: var(--sans); font-size: 14px;
+    letter-spacing: 0; text-transform: none; color: var(--ink-2); margin: 0;
+    border: 1px solid var(--rule-strong); border-radius: 999px; padding: 7px 13px; cursor: pointer;
+  }
+  .wants input { width: auto; margin: 0; accent-color: var(--accent); }
 
   /* ---------- Section scaffolding ---------- */
   section { padding: 64px 0; }
@@ -379,35 +415,183 @@
 
 <nav class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Hangr Consultant home">
+    <a class="brand" href="/" aria-label="Hangr home">
       <img src="assets/hangr-icon.png" alt="" width="34" height="34">
       <span>
         <span class="mark">Hangr<em>.</em></span>
-        <span class="sub">Consultant</span>
+        <span class="sub">For dry cleaners</span>
       </span>
     </a>
     <div class="nav-links">
-      <a href="#what">What it does</a>
-      <a href="#who">Who uses it</a>
-      <a href="#australia">Built for Australia</a>
+      <a href="#products">Products</a>
+      <a href="/marketing/">Marketing</a>
+      <a href="https://ops.hangr.au/demo/">Ops demo</a>
+      <a href="#consultant">Consultant</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta">
-      <a class="btn btn-ghost" href="/app/">Log in</a>
-      <a class="btn btn-primary" href="#trial">Request a trial</a>
+      <a class="btn btn-ghost" href="#signin">Sign in</a>
+      <a class="btn btn-primary" href="#trial">Talk to us</a>
     </div>
   </div>
 </nav>
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
+<!-- ============ HERO (all of Hangr, 11 Dec 2026) ============ -->
 <div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Made in a working dry cleaner</div>
+    <h1>Everything a dry cleaner runs on, from one that runs on it<span class="dot">.</span></h1>
+    <p class="lede">
+      Hangr started as the back office of Master Dry Cleaners in Melbourne: four stores, a
+      commercial plant, drivers and a restoration division. It's now six tools you can use
+      one at a time or all together, on one Hangr login, with your data kept in Australia.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="#products">See the products</a>
+      <a class="btn btn-ghost btn-lg" href="https://ops.hangr.au/demo/">Try the Ops demo</a>
+    </div>
+    <p class="hero-note">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Every screen was built for our own shops first and is used there every day.
+    </p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ============ PRODUCTS ============ -->
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The products</div>
+      <h2>Six tools. Pick the ones you need.</h2>
+      <p class="lede">
+        Each one stands on its own, and they get better together: Ops knows your customers,
+        so Marketing can text the right ones; Consultant can send a disputed garment to Lab;
+        SameDay staff sign in to TrainingDay with the same PIN.
+      </p>
+    </div>
+    <div class="prods">
+      <div class="prod star">
+        <div class="pname">Hangr <em>Ops</em></div>
+        <div class="pfor">Owners and managers</div>
+        <p>Your stores, customers and labour on one screen, loaded from the POS exports you already have and from Employment Hero payroll.</p>
+        <ul>
+          <li>Sales by store on a 12-week average and against last year</li>
+          <li>Best, drifting and new customers for every store</li>
+          <li>Labour and wage % by store and by plant work stream</li>
+          <li>Roster plan, and a roster builder that sends shifts to Employment Hero</li>
+          <li>Commercial account health, with problems and follow-ups</li>
+          <li>Monday report emailed to each store, and Ask Hangr for questions in plain English</li>
+        </ul>
+        <div class="plinks">
+          <a class="btn btn-primary" href="https://ops.hangr.au/demo/">Try the demo</a>
+          <a class="btn btn-ghost" href="https://ops.hangr.au/">Sign in</a>
+        </div>
+      </div>
+      <div class="prod star">
+        <div class="pname">Hangr <em>Marketing</em></div>
+        <div class="pfor">Done for you</div>
+        <p>We do your marketing and you approve it from your phone. Every campaign holds back 10% of customers, so the monthly report shows the sales it actually caused.</p>
+        <ul>
+          <li>A month of social posts in your voice, scheduled through SocialPilot</li>
+          <li>Local blog posts for your suburbs, SEO-checked and checked for sameness</li>
+          <li>Customer texts and emails under your own name</li>
+          <li>Posters, counter cards and Google review cards in your brand</li>
+          <li>Canva hero posts, a monthly SEO audit and a one-page report</li>
+        </ul>
+        <div class="plinks">
+          <a class="btn btn-primary" href="/marketing/">See Marketing</a>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="pname">Hangr <em>Consultant</em></div>
+        <div class="pfor">The counter and the office</div>
+        <p>An AI consultant that knows the Consumer Law, the garment-fault bulletins, the Dry Cleaning Award and your own price list, and writes the letter when you need one.</p>
+        <ul>
+          <li>Garment problems and claims, judged against the Fair Claims Guide</li>
+          <li>Customer letters and staff letters, worded properly</li>
+          <li>Staff can ask in Korean, Chinese or Vietnamese</li>
+        </ul>
+        <div class="plinks">
+          <a class="btn btn-ghost" href="#consultant">Read more</a>
+          <a class="btn btn-ghost" href="/app/">Sign in</a>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="pname">Hangr <em>SameDay</em></div>
+        <div class="pfor">Drivers and the plant</div>
+        <p>The day-to-day running of pickups, deliveries and the plant, on a phone.</p>
+        <ul>
+          <li>Driver run sheets, with problems reported straight from the van</li>
+          <li>Plant cleaning checklists, signed off with a staff PIN</li>
+          <li>Linen and uniform counts that go onto the customer's weekly invoice</li>
+        </ul>
+        <div class="plinks">
+          <a class="btn btn-ghost" href="https://sameday.hangr.au/">Sign in</a>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="pname">Hangr <em>Lab</em></div>
+        <div class="pfor">Fabric testing</div>
+        <p>Dry clean fabric testing and care reports for fashion labels, and claim tests for cleaners.</p>
+        <ul>
+          <li>Shrinkage measured, colour change measured, control and cleaned halves photographed side by side</li>
+          <li>Reports reviewed, approved and printed in the client's own template</li>
+          <li>Send a disputed garment from Consultant and get the likely cause, with reasons</li>
+        </ul>
+        <div class="plinks">
+          <a class="btn btn-ghost" href="https://lab.hangr.au/">Sign in</a>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="pname">Hangr <em>TrainingDay</em></div>
+        <div class="pfor">Every staff member</div>
+        <p>Staff training you can prove: courses, quizzes marked for you, and hands-on sign-off by a named trainer.</p>
+        <ul>
+          <li>Induction plus industry courses (manual handling, fibres and fabrics, the law at the counter)</li>
+          <li>How-to guides with pictures for your own systems</li>
+          <li>Who's trained, who's overdue, and when refreshers fall due</li>
+          <li>Plant staff and drivers sign in with their PIN</li>
+        </ul>
+        <div class="plinks">
+          <a class="btn btn-ghost" href="https://trainingday.hangr.au/">Sign in</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fit">
+      <div><h3>One login</h3><p>One Hangr login across every product you use, with an authenticator code for owners and managers. Each person sees only what their role allows.</p></div>
+      <div><h3>Your data in Australia</h3><p>Stored in Sydney, encrypted, and walled off so one business can never see another's.</p></div>
+      <div><h3>Works with what you have</h3><p>No new POS. Ops reads your POS exports, payroll comes from Employment Hero, invoices stay in Xero.</p></div>
+      <div><h3>Set up with you</h3><p>Every business starts with a call. We load your stores, services and prices with you rather than leave you with a help page.</p></div>
+    </div>
+
+    <div id="signin" style="margin-top:40px">
+      <div class="eyebrow">Sign in</div>
+      <div class="signin">
+        <a class="btn btn-ghost" href="https://ops.hangr.au/">Ops</a>
+        <a class="btn btn-ghost" href="https://ops.hangr.au/">Marketing (inside Ops)</a>
+        <a class="btn btn-ghost" href="/app/">Consultant</a>
+        <a class="btn btn-ghost" href="https://sameday.hangr.au/">SameDay</a>
+        <a class="btn btn-ghost" href="https://lab.hangr.au/">Lab</a>
+        <a class="btn btn-ghost" href="https://trainingday.hangr.au/">TrainingDay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ============ CONSULTANT INTRO (was the page hero until 11 Dec 2026) ============ -->
+<div class="hero sub-hero" id="consultant">
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">For Australian dry cleaners</div>
-        <h1>An industry consultant, at your fingertips<span class="dot">.</span></h1>
+        <div class="eyebrow">Hangr Consultant</div>
+        <h2 class="h1">An industry consultant, at your fingertips<span class="dot">.</span></h2>
         <p class="lede">
           Hangr knows the Consumer Law, the garment-fault bulletins, the Dry Cleaning
           Award and your own price list. Ask it a question the way you'd ask a colleague
@@ -416,6 +600,7 @@
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#trial">Request a trial</a>
           <a class="btn btn-ghost btn-lg" href="#what">See what it does</a>
+          <a class="btn btn-ghost btn-lg" href="/app/">Sign in</a>
         </div>
         <p class="hero-note">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -504,8 +689,8 @@
       <div class="eyebrow">What it does</div>
       <h2>Five things, and it does them properly.</h2>
       <p class="lede">
-        Hangr isn't a point-of-sale system and it doesn't track your orders. It's the part
-        of the job that needs judgement, an answer and something in writing.
+        Consultant doesn't take orders or track garments. It's the part of the job that
+        needs judgement, an answer and something in writing.
       </p>
     </div>
 
@@ -691,7 +876,8 @@
             <li>Lifting and moving things safely — with supervisor sign-off</li>
           </ul>
           <p style="margin-top:14px">
-            You can also have Hangr write a course from your own SOP.
+            You can also have Hangr write a course from your own SOP. Courses and results are
+            moving into Hangr TrainingDay, so plant staff can do them with their PIN too.
           </p>
         </div>
         <div class="panel" aria-hidden="true">
@@ -837,20 +1023,19 @@
       <div class="eyebrow">Worth being straight about</div>
       <h3>What Hangr isn't.</h3>
       <p>
-        <b>It isn't a POS or an order system.</b> It doesn't take orders, print dockets,
-        rack garments or run your routes. Keep whatever you use for that — Hangr sits
-        alongside it.
+        <b>It isn't a POS.</b> None of Hangr takes orders, prints dockets or racks garments.
+        Keep the POS you have. Ops reads its exports, and the rest sits alongside it.
       </p>
       <p>
-        <b>It isn't the last word.</b> It gives very good general guidance and it can
+        <b>Consultant isn't the last word.</b> It gives very good general guidance and it can
         still be wrong about your specific situation. On anything that really matters — a
         big claim, a dispute heading somewhere formal — it's a starting point for the
         owner, not a decision. It's general information for Australian dry cleaning
         operators, not legal, tax or financial advice.
       </p>
       <p>
-        <b>It's early.</b> Hangr is in pilot with a small number of operators while it's
-        shaped around real shops. That's exactly why we're being choosy about who comes
+        <b>It's early.</b> Outside our own shops, Hangr is in pilot with a small number of
+        operators while it's shaped around real businesses. That's exactly why we're being choosy about who comes
         on next — and why the people who do get a say in what gets built.
       </p>
     </div>
@@ -870,9 +1055,11 @@
     <details>
       <summary>Do I have to change my POS or my systems?</summary>
       <p>
-        No. Hangr doesn't touch your point of sale, your dockets or your bookkeeping. It's
-        a separate thing you open when you need an answer or a letter. Nothing to
-        integrate, nothing to migrate.
+        No. Hangr never writes to your point of sale or your bookkeeping. Ops loads the
+        weekly sales and customer exports your POS already makes (a staff member or VA
+        uploads them, and they're checked before they load), and labour comes read-only
+        from Employment Hero. Consultant is a separate thing you open when you need an
+        answer or a letter.
       </p>
     </details>
     <details>
@@ -957,9 +1144,28 @@
     <details>
       <summary>What does it cost?</summary>
       <p>
-        Nothing during the pilot. We're putting it in front of a small number of operators
-        first, and pricing gets settled with the people using it rather than decided at
-        them. Ask for a trial and we'll have that conversation properly.
+        Consultant is free during the pilot. Prices for Ops, SameDay, Lab and TrainingDay
+        are being settled with the first businesses using them rather than decided at
+        them. Hangr Marketing has draft prices on <a href="/marketing/#pricing">its own page</a>,
+        and they aren't final either. Get in touch and we'll have that conversation properly.
+      </p>
+    </details>
+    <details>
+      <summary>Do I need all six?</summary>
+      <p>
+        No. Most businesses start with one: Ops if you want to see your stores and labour
+        clearly, Marketing if you want customers coming back, Consultant if claims and
+        staff letters are eating your time. The others can be switched on later on the
+        same login, with nothing to set up twice.
+      </p>
+    </details>
+    <details>
+      <summary>Who does the marketing work?</summary>
+      <p>
+        We do. Hangr Marketing is a service: our team drafts the posts, blogs, emails,
+        texts and designs, and nothing goes out until you approve it. You get a login to
+        approve things, send us photos and news, and read the monthly report.
+        <a href="/marketing/">More on the Marketing page</a>.
       </p>
     </details>
     <details>
@@ -980,11 +1186,12 @@
 <section id="trial">
   <div class="wrap" style="max-width:780px">
     <div class="sec-head" style="text-align:center; margin-left:auto; margin-right:auto">
-      <div class="eyebrow">Request a trial</div>
+      <div class="eyebrow">Talk to us</div>
       <h2>Have a look at it properly.</h2>
       <p class="lede">
-        Tell us a bit about your business and we'll set you up on a short Zoom call.
-        No obligation, and no sales sequence — you'll hear from the person who built it.
+        Tell us a bit about your business and what you're after, and we'll set up a short
+        Zoom call. No obligation and no sales sequence. You'll hear from the person who
+        built it.
       </p>
     </div>
 
@@ -1069,6 +1276,17 @@
           </div>
         </div>
         <div class="field">
+          <label>What are you interested in?</label>
+          <div class="wants" id="f-wants">
+            <label><input type="checkbox" value="Ops"> Ops</label>
+            <label><input type="checkbox" value="Marketing"> Marketing</label>
+            <label><input type="checkbox" value="Consultant"> Consultant</label>
+            <label><input type="checkbox" value="SameDay"> SameDay</label>
+            <label><input type="checkbox" value="Lab"> Lab</label>
+            <label><input type="checkbox" value="TrainingDay"> TrainingDay</label>
+          </div>
+        </div>
+        <div class="field">
           <label for="f-when">Best time for a call</label>
           <select id="f-when" name="when">
             <option value="">No preference</option>
@@ -1090,7 +1308,7 @@
         </div>
 
         <button class="btn btn-primary btn-lg" type="submit" id="f-submit" style="width:100%">
-          Request a trial
+          Send
         </button>
         <p class="form-msg" id="f-msg" role="status" aria-live="polite"></p>
         <p class="form-fine">
@@ -1117,36 +1335,38 @@
   <div class="wrap">
     <div class="foot-in">
       <div>
-        <a class="brand" href="/" aria-label="Hangr Consultant home">
+        <a class="brand" href="/" aria-label="Hangr home">
           <img src="assets/hangr-icon.png" alt="" width="34" height="34">
           <span>
             <span class="mark">Hangr<em>.</em></span>
-            <span class="sub">Consultant</span>
+            <span class="sub">For dry cleaners</span>
           </span>
         </a>
         <p>
-          An AI consultant for Australian dry cleaning operators — complaints, claims, HR,
-          pricing and the letters to go with them.
+          Software and marketing for Australian dry cleaners, built and used by Master Dry
+          Cleaners in Melbourne.
         </p>
       </div>
       <div class="foot-col">
-        <h4>Product</h4>
-        <a href="#what">What it does</a>
-        <a href="#who">Who uses it</a>
-        <a href="#australia">Built for Australia</a>
-        <a href="#faq">FAQ</a>
+        <h4>Products</h4>
+        <a href="https://ops.hangr.au/demo/">Ops (try the demo)</a>
+        <a href="/marketing/">Marketing</a>
+        <a href="#consultant">Consultant</a>
+        <a href="https://sameday.hangr.au/">SameDay</a>
+        <a href="https://lab.hangr.au/">Lab</a>
+        <a href="https://trainingday.hangr.au/">TrainingDay</a>
       </div>
       <div class="foot-col">
         <h4>Get started</h4>
-        <a href="/app/">Log in</a>
-        <a href="#trial">Request a trial</a>
+        <a href="#signin">Sign in</a>
+        <a href="#trial">Talk to us</a>
         <a href="mailto:david@hudsongroup.com.au">david@hudsongroup.com.au</a>
         <a href="legal.html">Privacy &amp; terms</a>
       </div>
     </div>
     <div class="foot-legal">
-      <span>&copy; <span id="yr">2026</span> Hangr Consultant</span>
-      <span>General information for Australian dry cleaning operators — not legal, tax or financial advice.</span>
+      <span>&copy; <span id="yr">2026</span> Hangr</span>
+      <span>Consultant gives general information for Australian dry cleaning operators, not legal, tax or financial advice.</span>
     </div>
   </div>
 </footer>
@@ -1166,6 +1386,16 @@
   var CONTACT = 'david@hudsongroup.com.au';
 
   var form = document.getElementById('trial-form');
+
+  // ?want=marketing (from /marketing/) ticks that product in "What are you interested in?"
+  var wantBoxes = document.querySelectorAll('#f-wants input');
+  var want = (new URLSearchParams(location.search).get('want') || '').toLowerCase();
+  wantBoxes.forEach(function (b) { if (want && b.value.toLowerCase() === want) b.checked = true; });
+  function wanted() {
+    var v = [];
+    wantBoxes.forEach(function (b) { if (b.checked) v.push(b.value); });
+    return v;
+  }
   var msg = document.getElementById('f-msg');
   var submit = document.getElementById('f-submit');
   var done = document.getElementById('trial-done');
@@ -1187,7 +1417,7 @@
       'Best time for a call: ' + (payload.when || 'No preference') + '\n\n' +
       (payload.message || '');
     return 'mailto:' + CONTACT +
-      '?subject=' + encodeURIComponent('Hangr trial request — ' + payload.business) +
+      '?subject=' + encodeURIComponent('Hangr enquiry: ' + payload.business) +
       '&body=' + encodeURIComponent(body);
   }
 
@@ -1202,7 +1432,8 @@
       state: form.state.value,
       sites: form.sites.value,
       when: form.when.value,
-      message: form.message.value.trim(),
+      // The edge function has no field for this, so it rides at the top of the message.
+      message: ((wanted().length ? 'Interested in: ' + wanted().join(', ') + '\n\n' : '') + form.message.value.trim()).trim(),
       website: form.website.value,           // honeypot
       elapsed: Date.now() - openedAt         // time on page, checked server-side
     };
