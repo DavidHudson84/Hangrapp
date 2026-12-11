@@ -27,6 +27,18 @@ Claims (Fair Claims Guide), Bill Compare, Training (courses with quizzes and sig
 - **Run locally:** launch config `hangr-consultant-static` in the AIOS workspace (port 8782), then
   `/` is the landing page and `/app/` the app.
 
+## Common answers on the forms
+
+Since 11 Dec 2026 (branch `consultant-dropdowns`, after the Hangr database move) a "Common answers" drop-down sits
+under the problem report, the letter builder's facts, the claims register (brand, fabric, colour, TAB) and the Send to
+Hangr Lab form. A pick writes into the box; free typing always stays. Hangr's lists are `QP_LISTS` / `QP_FIELDS` in
+`app/index.html` and change only when David approves wording (AIOS `plans/2026-12-11-common-answer-dropdowns.md`).
+A business's own answers are `quickPicks` in its business record; owners, admins and managers add and remove them
+(the state function writes the key only for the `claims` capability), staff only use them. Staff names, sites and
+brands come from the business's own data. There is deliberately no Hangr list of TAB references (rule 3).
+`supabase/functions/consultant-state/` is the source of the function deployed to hangr-ops; the Lab has the same lists
+for its test screens. `mock/verify.mjs` checks every drop-down names a real list and a real letter fact.
+
 ## Who you're talking to
 
 David is the owner, not a developer. Plain business English: outcomes, cost, risk, time. Australian
