@@ -1012,6 +1012,7 @@
 
     <div class="sidebar-body" id="sidebar-body"></div>
 
+    <div id="hangrApps" style="padding:0 14px;font-size:13px"></div>
     <div class="sidebar-foot" id="sidebar-foot"></div>
   </aside>
 
@@ -1043,6 +1044,8 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- One sign-in across the Hangr apps (single login step 3): keeps the session in a cookie on .hangr.au -->
+<script src="https://ops.hangr.au/shared/hangr.js?v=20261211a"></script>
 
 <script>
 const state = {
@@ -1454,9 +1457,12 @@ function setReplyLanguage(key) {
 }
 
 // ===== Hosted mode: Supabase auth + cloud sync =====
-const SB_URL = 'https://cntwhojxperdrrufpokl.supabase.co';
-const SB_ANON = 'sb_publishable_Dco8Wqpv8o6ed5TO2jOD7Q_PLi--boA';
-const AI_ENDPOINT = SB_URL + '/functions/v1/ai';
+// The Hangr database (project hangr-ops) since 12 Dec 2026: one login across Ops, SameDay, Lab and
+// Consultant. Consultant's tables are in their own schema there; the browser only ever calls the
+// consultant-* functions below, never the tables.
+const SB_URL = 'https://pswvmkrtnantiwjoexyq.supabase.co';
+const SB_ANON = 'sb_publishable_ssdzvsceXUe5nQOIWiTUTA_Gs8QfWdL';
+const AI_ENDPOINT = SB_URL + '/functions/v1/consultant-ai';
 let sb = null;
 let currentBusinessId = null;
 let cloudSaveTimer = null;
@@ -1490,7 +1496,7 @@ function noteDeleted(section, id) {
 // so a section this login may not see is one it also cannot overwrite. The rules
 // are in supabase/functions/state/index.ts, which is the copy that counts — the
 // capability map further down this file only decides what the screens look like.
-const STATE_ENDPOINT = SB_URL + '/functions/v1/state';
+const STATE_ENDPOINT = SB_URL + '/functions/v1/consultant-state';
 
 async function stateApi(body) {
   let token = SB_ANON;
@@ -1655,7 +1661,7 @@ function adoptOwnerlessChats() {
 }
 
 async function signOut() {
-  try { await sb.auth.signOut(); } catch (e) {}
+  try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
   try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
   // Deletions this login never got to send are not the next person's to carry.
   try { localStorage.removeItem(DELETES_KEY); } catch (e) {}
@@ -11979,10 +11985,10 @@ function renderAuth(msg) {
   wrap.innerHTML = `
     <div class="auth-card">
       <div class="auth-lock"><img class="auth-logo" src="${HANGR_ICON}" alt="Hangr"><div><div class="auth-brand">Hangr<span>.</span></div><div class="auth-sub">Consultant</div></div></div>
-      <div class="auth-tabs">
+      <div class="auth-tabs" style="display:none">
         <button class="auth-tab on" data-mode="login">Log in</button>
-        <button class="auth-tab" data-mode="signup">Create account</button>
       </div>
+      <p class="auth-foot" style="margin:0 0 10px;text-align:left">Use your Hangr login: the same email and password as Hangr Ops or SameDay. New to Hangr? <a href="/#trial">Ask for a trial</a> and we'll set you up.</p>
       <div id="auth-signup-name" style="display:none">
         <label class="auth-label">Business name</label>
         <input class="auth-input" id="auth-bizname" placeholder="Master Dry Cleaners">
@@ -12008,7 +12014,7 @@ function renderAuth(msg) {
     mode = m;
     const isReset = m === 'reset';
     wrap.querySelectorAll('.auth-tab').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
-    wrap.querySelector('.auth-tabs').style.display = isReset ? 'none' : '';
+    wrap.querySelector('.auth-tabs').style.display = 'none';
     document.getElementById('auth-signup-name').style.display = m === 'signup' ? 'block' : 'none';
     // Resetting needs the address and nothing else.
     document.getElementById('auth-password-row').style.display = isReset ? 'none' : '';
@@ -12050,6 +12056,7 @@ function renderAuth(msg) {
     submit.disabled = true; submit.textContent = 'Please wait…';
     try {
       if (mode === 'signup') {
+        throw new Error('New logins are set up by invite. Ask for a trial on hangr.au.');
         const bizname = document.getElementById('auth-bizname').value.trim();
         const { data, error } = await sb.auth.signUp({ email, password, options: { data: { business_name: bizname || 'My business' } } });
         if (error) throw error;
@@ -12137,17 +12144,127 @@ function renderSetPassword(msg) {
   btn.addEventListener('click', save);
   document.getElementById('auth-new-password2').addEventListener('keydown', (e) => { if (e.key === 'Enter') save(); });
   document.getElementById('auth-cancel-reset').addEventListener('click', async () => {
-    try { await sb.auth.signOut(); } catch (e) {}
+    try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
     clearAuthHash();
     renderAuth();
   });
 }
 
 async function onSignedIn() {
-  try { await loadCloud(); } catch (e) { /* new/empty business — onboarding will show */ }
+  // From PR 23 (Sep 2026): a load that *failed* used to land in the same catch as a login with no
+  // business and showed an empty onboarding wizard, which reads as lost data. Keep them apart.
+  let failure = null, loaded = null;
+  try { loaded = await loadCloud(); } catch (e) { failure = e; }
+  if (failure && failure.code === 'mfa_required') return renderMfaRequired();
+  // Sign-ups are closed since the move to the Hangr database: a Hangr login with no Consultant
+  // business (an Ops-only person, say) gets a plain message, not onboarding it can't save.
+  if (loaded === false) return renderNoConsultant();
   applyTheme();
   const a = document.getElementById('auth-overlay'); if (a) a.remove();
   render();
+  if (failure) renderLoadFailure(failure);
+  renderHangrApps();
+}
+
+function renderLoadFailure(err) {
+  const ex = document.getElementById('auth-overlay'); if (ex) ex.remove();
+  const why = (err && err.status === 401)
+    ? 'This device was signed out while loading.'
+    : 'This device could not reach the server.';
+  const wrap = document.createElement('div');
+  wrap.id = 'auth-overlay';
+  wrap.className = 'auth-overlay';
+  wrap.innerHTML = `
+    <div class="auth-card">
+      <div class="auth-lock"><img class="auth-logo" src="${HANGR_ICON}" alt="Hangr"><div><div class="auth-brand">Hangr<span>.</span></div><div class="auth-sub">Consultant</div></div></div>
+      <h3 class="auth-title">Your business could not be loaded</h3>
+      <div class="auth-foot" style="text-align:left;font-size:13px;line-height:1.5">
+        <p>${escapeHtml(why)} <strong>Nothing has been lost.</strong> Your chats, price lists, staff records and settings are stored on the server, not on this device.</p>
+        <p style="margin-top:10px">Do not re-enter anything. Until this loads the app cannot save, so anything typed now would be thrown away.</p>
+      </div>
+      <div class="auth-msg" id="auth-msg"></div>
+      <button class="auth-submit" id="load-retry">Try again</button>
+      <div class="auth-alt"><button class="auth-link" id="load-signout">Sign out</button></div>
+    </div>`;
+  document.body.appendChild(wrap);
+  const btn = wrap.querySelector('#load-retry');
+  btn.addEventListener('click', async () => {
+    btn.disabled = true; btn.textContent = 'Loading…';
+    wrap.remove();
+    await onSignedIn();
+  });
+  wrap.querySelector('#load-signout').addEventListener('click', signOut);
+}
+
+function renderNoConsultant() {
+  const ex = document.getElementById('auth-overlay'); if (ex) ex.remove();
+  const wrap = document.createElement('div');
+  wrap.id = 'auth-overlay'; wrap.className = 'auth-overlay';
+  wrap.innerHTML = `
+    <div class="auth-card">
+      <div class="auth-lock"><img class="auth-logo" src="${HANGR_ICON}" alt="Hangr"><div><div class="auth-brand">Hangr<span>.</span></div><div class="auth-sub">Consultant</div></div></div>
+      <h3 class="auth-title">Not set up for Hangr Consultant yet</h3>
+      <div class="auth-foot" style="text-align:left;font-size:13px;line-height:1.5"><p>This Hangr login works, but it hasn't been added to a business in Hangr Consultant. Ask your business owner to add you, or ask David.</p></div>
+      <div class="auth-alt"><button class="auth-link" id="nc-signout">Sign out</button></div>
+    </div>`;
+  document.body.appendChild(wrap);
+  wrap.querySelector('#nc-signout').addEventListener('click', signOut);
+}
+
+// Owners, admins and managers need the authenticator code (David, 11 Dec 2026). It's the same
+// code as Hangr Ops, and lasts 7 days on a device. Someone without one sets it up here.
+async function renderMfaRequired() {
+  let factors = null;
+  try { factors = (await sb.auth.mfa.listFactors()).data; } catch (e) {}
+  const verified = ((factors && factors.totp) || []).find(f => f.status === 'verified');
+  if (verified) return renderMfaChallenge('Enter the code from your authenticator app to carry on.');
+  const ex = document.getElementById('auth-overlay'); if (ex) ex.remove();
+  const wrap = document.createElement('div');
+  wrap.id = 'auth-overlay'; wrap.className = 'auth-overlay';
+  wrap.innerHTML = `
+    <div class="auth-card">
+      <div class="auth-lock"><img class="auth-logo" src="${HANGR_ICON}" alt="Hangr"><div><div class="auth-brand">Hangr<span>.</span></div><div class="auth-sub">Set up your code</div></div></div>
+      <div class="auth-foot" style="text-align:left;font-size:13px;line-height:1.5"><p>Your login can see staff records, claims and money, so it needs a code from an authenticator app as well as your password. It takes a minute, once.</p></div>
+      <div id="mfa-req-body">Loading…</div>
+      <div class="auth-alt"><button class="auth-link" id="mfa-req-out">Sign out</button></div>
+    </div>`;
+  document.body.appendChild(wrap);
+  wrap.querySelector('#mfa-req-out').addEventListener('click', signOut);
+  const body = wrap.querySelector('#mfa-req-body');
+  for (const f of ((factors && factors.totp) || [])) { if (f.status !== 'verified') { try { await sb.auth.mfa.unenroll({ factorId: f.id }); } catch (e) {} } }
+  let enroll;
+  try { enroll = (await sb.auth.mfa.enroll({ factorType: 'totp', issuer: 'Hangr', friendlyName: 'Hangr' })).data; }
+  catch (e) { body.innerHTML = '<p>Could not start setup: ' + escapeHtml((e && e.message) || '') + '</p>'; return; }
+  const qr = enroll.totp && enroll.totp.qr_code, secret = enroll.totp && enroll.totp.secret;
+  const qrHtml = qr && String(qr).indexOf('<svg') >= 0 ? qr : `<img src="${qr}" alt="QR code" style="width:180px;height:180px">`;
+  body.innerHTML = `<p style="font-size:13px">Scan this with Google Authenticator, Microsoft Authenticator, Authy or 1Password, then enter the 6-digit code it shows.</p>
+    <div style="text-align:center;margin:12px 0">${qrHtml}</div>
+    <p style="font-size:12px;color:var(--muted)">Can't scan? Enter this key by hand: <code>${escapeHtml(secret || '')}</code></p>
+    <input class="auth-input" id="mfa-req-code" inputmode="numeric" maxlength="6" placeholder="123456" style="letter-spacing:.3em;text-align:center;font-size:20px">
+    <div class="auth-msg" id="mfa-req-msg"></div>
+    <button class="auth-submit" id="mfa-req-go">Turn on and continue</button>`;
+  const go = body.querySelector('#mfa-req-go');
+  const verify = async () => {
+    const code = body.querySelector('#mfa-req-code').value.trim(), m = body.querySelector('#mfa-req-msg');
+    if (code.length < 6) { m.textContent = 'Enter the 6-digit code.'; return; }
+    go.disabled = true; go.textContent = 'Checking…';
+    try {
+      const ch = await sb.auth.mfa.challenge({ factorId: enroll.id }); if (ch.error) throw ch.error;
+      const v = await sb.auth.mfa.verify({ factorId: enroll.id, challengeId: ch.data.id, code }); if (v.error) throw v.error;
+      wrap.remove(); await onSignedIn();
+    } catch (e) { m.textContent = (e && e.message) || 'That code was not accepted.'; go.disabled = false; go.textContent = 'Turn on and continue'; }
+  };
+  go.addEventListener('click', verify);
+  body.querySelector('#mfa-req-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') verify(); });
+}
+
+// The Hangr apps this login can open (Ops, SameDay, Lab), at the foot of the sidebar.
+function renderHangrApps() {
+  if (!window.HangrAuth) return;
+  const el = document.getElementById('hangrApps');
+  if (!el || el.dataset.done) return;
+  el.dataset.done = '1';
+  sb.auth.getSession().then(({ data }) => window.HangrAuth.switcher(el, 'consultant', data.session && data.session.access_token));
 }
 
 // ===== Two-factor authentication (TOTP) =====
@@ -12236,7 +12353,7 @@ async function renderMfaBody(body) {
   // Clear any half-finished (unverified) factors before enrolling a fresh one
   for (const f of totps) { if (f.status !== 'verified') { try { await sb.auth.mfa.unenroll({ factorId: f.id }); } catch (e) {} } }
   let enroll;
-  try { enroll = (await sb.auth.mfa.enroll({ factorType: 'totp', issuer: 'Hangr Consultant', friendlyName: 'Hangr Consultant' })).data; }
+  try { enroll = (await sb.auth.mfa.enroll({ factorType: 'totp', issuer: 'Hangr', friendlyName: 'Hangr' })).data; }
   catch (e) { body.innerHTML = '<p>Could not start setup: ' + escapeHtml((e && e.message) || '') + '</p>'; return; }
   const qr = enroll.totp && enroll.totp.qr_code;
   const secret = enroll.totp && enroll.totp.secret;
@@ -12264,7 +12381,8 @@ async function renderMfaBody(body) {
 
 async function initApp() {
   try {
-    sb = window.supabase.createClient(SB_URL, SB_ANON, { auth: { persistSession: true, autoRefreshToken: true } });
+    sb = window.supabase.createClient(SB_URL, SB_ANON, { auth: { persistSession: true, autoRefreshToken: true,
+      ...(window.HangrAuth ? { storage: window.HangrAuth.storage } : {}) } });
   } catch (e) {
     document.body.innerHTML = '<div style="padding:40px;font-family:system-ui">Could not start the app. Please refresh the page.</div>';
     return;
@@ -12753,7 +12871,7 @@ function offerableLetterTypes() {
 // come from there too: email addresses live in auth.users, which the browser
 // cannot read under any policy.
 
-const ACCESS_ENDPOINT = SB_URL + '/functions/v1/manage-access';
+const ACCESS_ENDPOINT = SB_URL + '/functions/v1/consultant-manage-access';
 
 async function accessApi(body) {
   let token = SB_ANON;
@@ -13539,7 +13657,7 @@ function letterPdfAttachment(l, footNote) {
 //                   switch is ALLOW_CUSTOMER_SEND on the function. The UI reads
 //                   the server's answer rather than keeping its own copy of it.
 
-const EMAIL_ENDPOINT = SB_URL + '/functions/v1/send-letter';
+const EMAIL_ENDPOINT = SB_URL + '/functions/v1/consultant-send-letter';
 
 // The server owns the customer-send switch, so the app asks rather than keeping
 // a second copy of the answer that would go stale the moment the secret is
