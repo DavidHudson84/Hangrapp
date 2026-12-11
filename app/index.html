@@ -4376,7 +4376,7 @@ async function draftLetterFromMessage(msgId, overrideType, factsOverride, claimO
       state.currentLetter = Object.assign({}, keep, { facts: facts, body: '', pending: true, stage: 'drafting' });
       render();
     }
-    const prompt = buildLetterPrompt(state.profile, conv, offer, facts, claim);
+    const prompt = (await labLetterBlock(keep)) + buildLetterPrompt(state.profile, conv, offer, facts, claim);
     const raw = await askClaudeSafe(prompt);
     const body = coerceAIResponse(raw);
     state.currentLetter = Object.assign({}, keep, { facts: facts, claim: claim, body: body.trim(), pending: false });
@@ -5654,7 +5654,9 @@ function renderClaimDetail(screen) {
       </div>
       <div class="facts-note" style="margin:14px 0 0">Everything here saves as you type. A field you change that the letter also fills is marked <em>overridden</em> — it keeps your figure, and a revert button puts the letter's own back.</div>
     </div>
+    <div class="card" id="lab-card" style="margin-top:16px">${labHead()}<div class="facts-note" style="margin:0">Checking Hangr Lab…</div></div>
   `;
+  labCardLoad(rec);
 
   const back = document.getElementById('claim-back');
   if (back) back.addEventListener('click', () => { state.currentClaim = null; render(); });
@@ -5681,6 +5683,158 @@ function renderClaimDetail(screen) {
   if (bl && letter) bl.addEventListener('click', () => openLetter(letter.id));
   const bp = document.getElementById('claim-problem');
   if (bp && problem) bp.addEventListener('click', () => { state.currentProblem = problem; state.currentClaim = null; goToTab('problems'); });
+}
+
+// ===== Hangr Lab: send a disputed garment for an independent test =====
+// The garment goes to Hangr Lab from the claim. The Lab tests it against its care label and
+// approves a signed report with a likely cause; the report then shows here, fills in "Where the
+// fault lies" once (editable), and any letter drafted for this claim can quote it.
+// Lab data stays in the Lab; this keeps only a per-session copy, never the business's saved state.
+const LAB_CAUSE = {
+  manufacturer: ['The manufacturer: fabric, make or care label', 'manufacturer'],
+  cleaning: ['The cleaning process', 'cleaner'],
+  customer: ['The customer: wear, stains or treatment before cleaning', 'consumer'],
+  unclear: ["Can't tell from testing", 'undetermined']
+};
+const LAB_SITE = 'https://lab.hangr.au/';
+const labClaims = {};
+const labHead = () => '<h3 style="font-size:13px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px">Hangr Lab test</h3>';
+const labMoney = v => '$' + Number(v || 95).toFixed(0);
+async function labStatus(ids) {
+  if (typeof sb === 'undefined' || !sb) throw new Error('Hangr Lab needs a signed-in Hangr login.');
+  const { data, error } = await sb.rpc('consultant_lab_status', { p_claim_ids: ids });
+  if (error) throw new Error(error.message);
+  (data || []).forEach(r => { labClaims[r.claim_id] = r; });
+  return data || [];
+}
+function labFindings(r) {
+  const pct = v => v == null ? null : (v > 0 ? '+' : '') + Number(v).toFixed(1) + '%';
+  const pf = v => ({ pass: 'Pass', fail: 'Fail', na: 'N/A' })[v] || null;
+  const gr = v => v == null ? null : 'Grade ' + v + ' of 5';
+  return [['Shrinkage, length', pct(r.shrink_warp)], ['Shrinkage, width', pct(r.shrink_weft)],
+    ['Colour change', gr(r.colour_change), r.colour_change_note], ['Colour staining', gr(r.colour_staining), r.colour_staining_note],
+    ['Surface', pf(r.surface), r.surface_note], ['Handle', pf(r.handle), r.handle_note],
+    ['Delamination', pf(r.delamination), r.delamination_note], ['Trims and embellishments', pf(r.embellishment), r.embellishment_note]]
+    .filter(x => x[1]);
+}
+async function labCardLoad(rec) {
+  const box = document.getElementById('lab-card');
+  if (!box) return;
+  let row = null;
+  try { await labStatus([rec.id]); row = labClaims[rec.id] || null; }
+  catch (e) { box.innerHTML = labHead() + `<div class="facts-note" style="margin:0">${escapeHtml(e.message)}</div>`; return; }
+  if (document.getElementById('lab-card') !== box) return;
+  const c = claimView(rec);
+  if (row && row.report && !rec.labFaultApplied) {
+    // Once only, so a cleaner who disagrees can change it and it stays changed.
+    rec.labFaultApplied = true;
+    const k = (LAB_CAUSE[row.report.likely_cause] || [])[1];
+    if (k && !c.fault) { setClaimField(rec.id, 'fault', k); render(); return; }
+    saveClaim(rec);
+  }
+  box.innerHTML = labHead() + labCardHtml(rec, c, row);
+  const go = document.getElementById('lab-send');
+  if (go) go.addEventListener('click', () => { box.innerHTML = labHead() + labFormHtml(rec, c); labFormWire(rec, box); });
+  const sheet = document.getElementById('lab-sheet');
+  if (sheet) sheet.addEventListener('click', () => labPrintSheet(row, c));
+  const rp = document.getElementById('lab-report');
+  if (rp) rp.addEventListener('click', () => labPrintReport(row, c));
+}
+function labCardHtml(rec, c, row) {
+  if (!row) return `<p style="margin:0 0 12px">Not sure whose fault it is? Send the garment to Hangr Lab. It is tested against its care label, photographed, and you get a signed report with the likely cause, which your letters can quote.</p>
+    <p class="facts-note" style="margin:0 0 12px">${labMoney()} ex GST a garment, plus return postage. A professional cleaning trial, not a NATA-accredited test.</p>
+    <button class="btn btn-primary" id="lab-send">Send to Hangr Lab</button>`;
+  const when = d => d ? fmtDateAu(String(d).slice(0, 10)) : '';
+  if (!row.report) return `<p style="margin:0 0 8px"><b>${row.stage === 'testing' ? 'Being tested' : 'Waiting for the garment'}</b> · reference ${escapeHtml(row.ref)}, report ${escapeHtml(row.report_no || '')}</p>
+    <p class="facts-note" style="margin:0 0 12px">Sent ${escapeHtml(when(row.sent_at))}${row.received_at ? ', received ' + escapeHtml(when(row.received_at)) : ''}. The report appears here as soon as the Lab approves it.</p>
+    <button class="btn btn-secondary" id="lab-sheet">Print the send-in sheet</button>`;
+  const r = row.report, cause = (LAB_CAUSE[r.likely_cause] || [r.likely_cause || ''])[0];
+  return `<p style="margin:0 0 6px">Likely cause: <b>${escapeHtml(cause)}</b></p>
+    ${r.cause_reason ? `<p style="margin:0 0 12px">${escapeHtml(r.cause_reason)}</p>` : ''}
+    ${labFindings(r).length ? `<table class="table" style="margin:0 0 12px"><tbody>${labFindings(r).map(([l, v, n]) => `<tr><td>${escapeHtml(l)}</td><td>${escapeHtml(v)}</td><td>${escapeHtml(n || '')}</td></tr>`).join('')}</tbody></table>` : ''}
+    <p class="facts-note" style="margin:0 0 12px">Report ${escapeHtml(row.report_no || '')}${r.version > 1 ? ' v' + r.version : ''}, approved by ${escapeHtml(r.approved_by || '')} on ${escapeHtml(when(r.approved_at))}. Where the fault lies above was filled in from it; change it if you disagree. Letters drafted for this claim now quote the report.</p>
+    <button class="btn btn-secondary" id="lab-report">Print the report</button>`;
+}
+function labFormHtml(rec, c) {
+  const p = state.profile || {};
+  const f = (k, l, v, ta) => `<div class="field"><label class="label" for="lab-${k}">${l}</label>${ta
+    ? `<textarea class="input" id="lab-${k}" rows="3">${escapeHtml(v || '')}</textarea>` : `<input class="input" id="lab-${k}" value="${escapeHtml(v || '')}">`}</div>`;
+  return `<p class="facts-note" style="margin:0 0 12px">Tell the Lab what's disputed. No phone numbers or emails: the customer's first name is enough. ${labMoney()} ex GST, plus return postage.</p>
+    <div class="field-row">${f('garment', 'Garment', [c.brand, c.garment].filter(Boolean).join(' '))}${f('fault', "What the customer says is wrong", c.cause)}
+    ${f('care_label', 'Care label says', '')}${f('composition', 'Fibre content', c.fabric)}${f('colour', 'Colour', c.colour)}
+    ${f('customer_first_name', "Customer's first name", String(c.customer || '').trim().split(/\s+/)[0])}</div>
+    ${f('what_happened', 'What happened', '', true)}${f('return_address', 'Send it back to', [p.businessName, p.address].filter(Boolean).join(', '), true)}${f('notes', 'Anything else the Lab should know', '', true)}
+    <div style="display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary" id="lab-go">Send and print the send-in sheet</button><button class="btn btn-ghost" id="lab-cancel">Cancel</button><span class="facts-note" id="lab-msg" style="margin:0"></span></div>`;
+}
+function labFormWire(rec, box) {
+  const val = k => (document.getElementById('lab-' + k).value || '').trim();
+  document.getElementById('lab-cancel').addEventListener('click', () => labCardLoad(rec));
+  document.getElementById('lab-go').addEventListener('click', async (e) => {
+    const detail = {};
+    ['garment', 'fault', 'care_label', 'composition', 'colour', 'customer_first_name', 'what_happened', 'return_address', 'notes'].forEach(k => { if (val(k)) detail[k] = val(k); });
+    if (!detail.garment) { document.getElementById('lab-msg').textContent = 'Say what the garment is.'; return; }
+    e.target.disabled = true; document.getElementById('lab-msg').textContent = 'Sending…';
+    try {
+      const { error } = await sb.rpc('consultant_lab_send', { p_claim_id: rec.id, p_detail: detail });
+      if (error) throw new Error(error.message);
+      await labStatus([rec.id]);
+      labPrintSheet(labClaims[rec.id], claimView(rec));
+      labCardLoad(rec);
+    } catch (er) { e.target.disabled = false; document.getElementById('lab-msg').textContent = er.message; }
+  });
+}
+function labPrintWindow(title, body, qrText) {
+  const w = window.open('', '_blank');
+  if (!w) { uiAlert ? uiAlert('Allow pop-ups for this page to print.') : alert('Allow pop-ups for this page to print.'); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
+    <style>body{font:14px/1.45 Georgia,serif;color:#16202E;max-width:720px;margin:28px auto;padding:0 20px}h1{font-size:22px;margin:0 0 4px}
+    table{border-collapse:collapse;width:100%;margin:14px 0}td{border:1px solid #c9c3b5;padding:6px 8px;vertical-align:top}td:first-child{width:34%;color:#4B4E58}
+    .big{font-size:26px;font-weight:bold;letter-spacing:.04em}.note{color:#4B4E58;font-size:12px}#qr svg{width:130px;height:130px}@media print{button{display:none}}</style></head>
+    <body>${body}<p><button onclick="print()">Print</button></p>${qrText ? `<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"><\/script>
+    <script>window.addEventListener('load',function(){try{var q=qrcode(0,'M');q.addData(${JSON.stringify(qrText)});q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:3,margin:0,scalable:true});}catch(e){}});<\/script>` : ''}</body></html>`);
+  w.document.close();
+}
+function labPrintSheet(row, c) {
+  if (!row) return;
+  const d = row.detail || {};
+  const tr = (l, v) => v ? `<tr><td>${escapeHtml(l)}</td><td>${escapeHtml(v)}</td></tr>` : '';
+  labPrintWindow('Hangr Lab send-in sheet ' + row.ref, `<h1>Hangr Lab · garment for testing</h1>
+    <div style="display:flex;gap:24px;align-items:center;margin:14px 0"><div id="qr"></div><div><div class="big">${escapeHtml(row.ref)}</div><div>Report no. ${escapeHtml(row.report_no || '')}</div><div class="note">Put this sheet in the bag with the garment.</div></div></div>
+    <table>${tr('From', (state.profile || {}).businessName)}${tr('Garment', d.garment)}${tr('What the customer says is wrong', d.fault)}${tr('What happened', d.what_happened)}
+    ${tr('Care label', d.care_label)}${tr('Fibre content', d.composition)}${tr('Colour', d.colour)}${tr('Send it back to', d.return_address)}${tr('Notes', d.notes)}</table>
+    <p><b>Post to:</b> ${escapeHtml(row.post_to || 'Hangr Lab')}</p>
+    <p class="note">${labMoney(row.fee_ex_gst)} ex GST plus return postage, invoiced once the report is approved.</p>`, LAB_SITE + '#/batch/' + row.batch_id);
+}
+function labPrintReport(row, c) {
+  const r = row && row.report; if (!r) return;
+  const cause = (LAB_CAUSE[r.likely_cause] || [r.likely_cause || ''])[0];
+  const d = row.detail || {};
+  labPrintWindow('Hangr Lab report ' + row.report_no, `<h1>Garment claim test report</h1><div class="note">Hangr Lab · report ${escapeHtml(row.report_no || '')}${r.version > 1 ? ' v' + r.version : ''} · reference ${escapeHtml(row.ref)}</div>
+    <table><tr><td>Garment</td><td>${escapeHtml(d.garment || c.garment || '')}</td></tr><tr><td>Fibre content</td><td>${escapeHtml(d.composition || '')}</td></tr><tr><td>Care label</td><td>${escapeHtml(d.care_label || '')}</td></tr>
+    <tr><td>Test</td><td>${escapeHtml([r.method, r.solvent === 'P' ? 'perchloroethylene' : r.solvent === 'W' ? 'wet clean' : 'hydrocarbon', r.process, r.cycles + ' cycle' + (r.cycles > 1 ? 's' : '')].filter(Boolean).join(', '))}</td></tr>
+    ${labFindings(r).map(([l, v, n]) => `<tr><td>${escapeHtml(l)}</td><td>${escapeHtml(v)}${n ? ' · ' + escapeHtml(n) : ''}</td></tr>`).join('')}
+    ${r.visual_notes ? `<tr><td>Inspection notes</td><td>${escapeHtml(r.visual_notes)}</td></tr>` : ''}
+    <tr><td><b>Likely cause</b></td><td><b>${escapeHtml(cause)}</b>${r.cause_reason ? '<br>' + escapeHtml(r.cause_reason) : ''}</td></tr></table>
+    <p>Approved by ${escapeHtml(r.approved_by || '')}, ${escapeHtml(fmtDateAu(String(r.approved_at || '').slice(0, 10)))}.</p>
+    <p class="note">${escapeHtml(r.disclaimer || 'A professional cleaning trial, not a NATA-accredited laboratory test.')}</p>`);
+}
+// For a letter: the approved Lab report on the claim this letter belongs to, as a block the prompt
+// can quote. Empty when there is none or the Lab can't be reached; a letter never waits on it.
+async function labLetterBlock(letter) {
+  try {
+    const rec = (state.claims || []).find(x => !x.deleted && (x.letterId === letter.id || (letter.problemId && x.problemId === letter.problemId)));
+    if (!rec) return '';
+    if (!labClaims[rec.id]) await labStatus([rec.id]);
+    const row = labClaims[rec.id], r = row && row.report;
+    if (!r) return '';
+    const cause = (LAB_CAUSE[r.likely_cause] || [r.likely_cause || ''])[0];
+    return `INDEPENDENT TEST OF THIS GARMENT (Hangr Lab report ${row.report_no}, approved ${String(r.approved_at || '').slice(0, 10)})
+Likely cause: ${cause}${r.cause_reason ? '. ' + r.cause_reason : ''}
+Findings: ${labFindings(r).map(([l, v, n]) => l + ' ' + v + (n ? ' (' + n + ')' : '')).join('; ') || 'see report'}${r.visual_notes ? '. ' + r.visual_notes : ''}
+Use these findings where they support the letter and name the report by its number. Describe it as an independent professional cleaning trial by Hangr Lab, never as a NATA-accredited test. Don't overstate it beyond what it says.
+
+`;
+  } catch (e) { return ''; }
 }
 
 const CLAIM_TYPE_LABELS = {
