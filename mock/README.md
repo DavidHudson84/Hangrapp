@@ -13,7 +13,7 @@ All six logins share the password **`MainStreet2026!`**
 
 | Email | Role | Who |
 |---|---|---|
-| `karen@mainstreetdrycleaners.com.au` | owner | Karen Whitfield, proprietor |
+| `karen@mainstreetdrycleaners.com.au` | owner | Karen White, proprietor |
 | `nadia@mainstreetdrycleaners.com.au` | admin | Nadia Farrell, office admin |
 | `sharon@mainstreetdrycleaners.com.au` | manager | Sharon Delaney, shop manager |
 | `emma@mainstreetdrycleaners.com.au` | staff | Emma Sutton, counter |

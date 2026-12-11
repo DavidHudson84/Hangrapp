@@ -3,8 +3,8 @@
 **Document number:** MSDC-SOP-01
 **Version:** 4
 **Effective:** 1 March 2026
-**Owner:** Karen Whitfield, Owner
-**Approved by:** Karen Whitfield, Owner
+**Owner:** Karen White, Owner
+**Approved by:** Karen White, Owner
 **Review due:** March 2027
 **Applies at:** Shop 4, 118 Hargreaves Street, Bendigo · Shop 12, Lansell Square, 233 High Street, Kangaroo Flat
 **Related documents:** MSDC-SOP-02 Handling a Complaint, Assessing a Claim and Escalating It · Form MSDC-F01 Intake Checklist Card · Form MSDC-F02 Authorisation to Proceed — Garment Accepted at Customer's Risk · Form MSDC-F03 Care Symbol Reference · Form MSDC-F04 Drapery and Household Textile Advice
@@ -13,10 +13,10 @@
 
 | Ver | Date | Author | What changed |
 |---|---|---|---|
-| 1 | 01/09/2016 | K. Whitfield | First issue after change of ownership in March 2016. |
-| 2 | 01/07/2019 | K. Whitfield | Union XL-800 commissioned. Perc and wet cleaning routes separated on the route sheet. |
-| 3 | 01/10/2023 | K. Whitfield | Realstar HM-450 commissioned. Hydrocarbon route added and the at-risk list rewritten around it. |
-| 4 | 01/03/2026 | K. Whitfield | Photographs made mandatory for every at-risk garment. Drop store rule added at clause 13. Belt and detachable trim rule made explicit at clause 7. Common failures table added at clause 14. Appendices A to C added. |
+| 1 | 01/09/2016 | K. White | First issue after change of ownership in March 2016. |
+| 2 | 01/07/2019 | K. White | Union XL-800 commissioned. Perc and wet cleaning routes separated on the route sheet. |
+| 3 | 01/10/2023 | K. White | Realstar HM-450 commissioned. Hydrocarbon route added and the at-risk list rewritten around it. |
+| 4 | 01/03/2026 | K. White | Photographs made mandatory for every at-risk garment. Drop store rule added at clause 13. Belt and detachable trim rule made explicit at clause 7. Common failures table added at clause 14. Appendices A to C added. |
 
 ---
 
@@ -608,4 +608,4 @@ The form prints with the following blocks, in this order.
 
 ---
 
-*Issued by Karen Whitfield, Owner, Main Street Dry Cleaners, Aveline Holdings Pty Ltd ACN 617 903 558, Shop 4, 118 Hargreaves Street, Bendigo VIC 3550. Version 4, effective 1 March 2026. Review due March 2027.*
+*Issued by Karen White, Owner, Main Street Dry Cleaners, Aveline Holdings Pty Ltd ACN 617 903 558, Shop 4, 118 Hargreaves Street, Bendigo VIC 3550. Version 4, effective 1 March 2026. Review due March 2027.*

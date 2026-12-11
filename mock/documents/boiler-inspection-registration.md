@@ -20,7 +20,7 @@ AS 3788.
 | Party | Detail |
 |---|---|
 | Owner / operator | Aveline Holdings Pty Ltd ACN 617 903 558, trading as Main Street Dry Cleaners |
-| Responsible officer | Karen Whitfield, Director |
+| Responsible officer | Karen White, Director |
 | Site | Shop 4, 118 Hargreaves Street, Bendigo VIC 3550 |
 | Plant location on site | Boiler house, rear of plant area, adjacent the Bath Lane roller door |
 | Site contact on the day | P. Nguyen, plant operator |
@@ -1057,7 +1057,7 @@ unattended operation rests, and it is the reason the log gaps at 11.3 matter.
 |---|---|---|---|---|
 | Peter Nguyen | Plant operator, primary boiler attendant | Standard boiler operation (high risk work), class BS | Licence card sighted, No. HRW 2214887 | 12/03/2029 |
 | Marco Rossi | Presser and finisher, secondary boiler attendant | Standard boiler operation (high risk work), class BS | Licence card sighted, No. HRW 2331904 | 05/08/2027 |
-| Karen Whitfield | Director, responsible officer | Not an operator; responsible for the management system | — | — |
+| Karen White | Director, responsible officer | Not an operator; responsible for the management system | — | — |
 
 Two licensed attendants for a single boiler on a five and a half day operation is
 appropriate. It gives cover for leave and illness without relying on an unlicensed person.
@@ -1189,7 +1189,7 @@ Report GPIS-2026-1188, issued 26 June 2026
 R. Selwood, Technical Manager, Goldfields Plant Inspection Services Pty Ltd, 26 June 2026
 
 **Received on behalf of the owner**
-Karen Whitfield, Director, Aveline Holdings Pty Ltd, 27 June 2026
+Karen White, Director, Aveline Holdings Pty Ltd, 27 June 2026
 
 ---
 
@@ -1444,7 +1444,7 @@ parapet in frame to show that the terminal is clear of it.
 
 | Copy | To |
 |---|---|
-| 1 | Aveline Holdings Pty Ltd, attention Karen Whitfield, Director — electronic and hard copy |
+| 1 | Aveline Holdings Pty Ltd, attention Karen White, Director — electronic and hard copy |
 | 2 | Boiler house plant file, hard copy, to be kept with the registration certificate |
 | 3 | Goldfields Plant Inspection Services Pty Ltd, file GPIS-2026-1188, retained 10 years |
 | 4 | On request, to the owner's insurer and broker |

@@ -32,7 +32,7 @@ wording conflict, the Schedule prevails.
 | ABN | 42 617 903 558 |
 | Trading as | Main Street Dry Cleaners |
 | Postal address | Shop 4, 118 Hargreaves Street, Bendigo VIC 3550 |
-| Contact | Karen Whitfield, Director |
+| Contact | Karen White, Director |
 | Telephone | (03) 5443 8817 |
 | Email | hello@mainstreetdrycleaners.com.au |
 

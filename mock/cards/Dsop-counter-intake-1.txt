@@ -1,5 +1,5 @@
 SOP 01 Counter Intake, Inspection and At-Risk Tagging, first of three parts — from the greeting to what must be written on the docket.
-MSDC-SOP-01, version 4, effective 1 March 2026. Owner Karen Whitfield. Review due March 2027.
+MSDC-SOP-01, version 4, effective 1 March 2026. Owner Karen White. Review due March 2027.
 Applies at Shop 4, 118 Hargreaves Street Bendigo and Shop 12, Lansell Square, Kangaroo Flat.
 Docket prefixes: Bendigo B-, Kangaroo Flat K-. The app issues the number at the site of intake — never handwritten, never reused, never edited once the customer has left. A K- docket keeps its K- number through the Bendigo plant and on every later record.
 Pieces are docket/piece: B-24118/1 jacket, /2 trousers, /3 self-belt.

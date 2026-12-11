@@ -8,7 +8,7 @@
 
 **Licensee:** Aveline Holdings Pty Ltd ACN 617 903 558 trading as Main Street Dry Cleaners
 
-**Guarantor:** Karen Louise Whitfield
+**Guarantor:** Karen Louise White
 
 Issued by the Centre Management Office, Lansell Square, 233 High Street, Kangaroo Flat VIC 3555. Date of agreement: 11 June 2024.
 
@@ -20,7 +20,7 @@ Issued by the Centre Management Office, Lansell Square, 233 High Street, Kangaro
 |---|---|
 | 1. Licensor | Aurora Retail Management Pty Ltd ACN 132 884 019, of Suite 6, 24 Mollison Street, Bendigo VIC 3550, acting as manager and agent for the owner of the Centre |
 | 2. Licensee | Aveline Holdings Pty Ltd ACN 617 903 558, ABN 42 617 903 558, trading as Main Street Dry Cleaners, of Shop 4, 118 Hargreaves Street, Bendigo VIC 3550 |
-| 3. Guarantor | Karen Louise Whitfield of 14 Rosalind Court, Strathdale VIC 3550 |
+| 3. Guarantor | Karen Louise White of 14 Rosalind Court, Strathdale VIC 3550 |
 | 4. Centre | Lansell Square Shopping Centre, 233 High Street, Kangaroo Flat VIC 3555 |
 | 5. Licensed Area | Shop 12, Lansell Square, being 24 m² of internal floor area on the mall alignment adjacent to the western travelator, comprising counter, back counter, garment racking and a hand basin, as shown on the plan in Annexure A |
 | 6. Area | 24 m² |
@@ -584,14 +584,14 @@ Date: 11/06/2024
 
 **Signed by Aveline Holdings Pty Ltd ACN 617 903 558** in accordance with section 127(2) of the Corporations Act 2001 (Cth) by its sole director and sole company secretary:
 
-Signature: *K. L. Whitfield*
-Name: Karen Louise Whitfield
+Signature: *K. L. White*
+Name: Karen Louise White
 Date: 11/06/2024
 
 **Signed by the Guarantor** in the presence of a witness:
 
-Signature of Guarantor: *K. L. Whitfield*
-Name: Karen Louise Whitfield
+Signature of Guarantor: *K. L. White*
+Name: Karen Louise White
 Date: 11/06/2024
 
 Signature of witness: *S. A. Delaney*

@@ -3,8 +3,8 @@
 **Document number:** MSDC-SOP-02
 **Version:** 3
 **Effective:** 1 March 2026
-**Owner:** Karen Whitfield, Owner
-**Approved by:** Karen Whitfield, Owner
+**Owner:** Karen White, Owner
+**Approved by:** Karen White, Owner
 **Review due:** March 2027
 **Applies at:** Shop 4, 118 Hargreaves Street, Bendigo · Shop 12, Lansell Square, 233 High Street, Kangaroo Flat
 **Related documents:** MSDC-SOP-01 Counter Intake, Inspection and At-Risk Tagging · Form MSDC-F02 Authorisation to Proceed · Form MSDC-F10 Problem Report · Form MSDC-F11 Assessment Record · Meridian Underwriting business pack policy MDC-BP-4471822
@@ -13,9 +13,9 @@
 
 | Ver | Date | Author | What changed |
 |---|---|---|---|
-| 1 | 01/09/2016 | K. Whitfield | First issue. Complaint handling separated from intake. |
-| 2 | 01/02/2022 | K. Whitfield | International Fair Claims Guide adopted as the settlement basis. Depreciation worked examples added. Authority limits set. |
-| 3 | 01/03/2026 | K. Whitfield | Four named outcomes introduced. Phrases that must never be used added at clause 2. "Do not touch it yet" added at clause 4. Insurance clause rewritten around the bailee's sub-limit. Monthly claim review added at clause 13. |
+| 1 | 01/09/2016 | K. White | First issue. Complaint handling separated from intake. |
+| 2 | 01/02/2022 | K. White | International Fair Claims Guide adopted as the settlement basis. Depreciation worked examples added. Authority limits set. |
+| 3 | 01/03/2026 | K. White | Four named outcomes introduced. Phrases that must never be used added at clause 2. "Do not touch it yet" added at clause 4. Insurance clause rewritten around the bailee's sub-limit. Monthly claim review added at clause 13. |
 
 ---
 
@@ -33,7 +33,7 @@ It does not cover complaints about price, turnaround or service, which Sharon ha
 | **Sharon Delaney, Shop Manager** | Assesses. Pulls the docket, the intake record, the photographs, the machine log and the route sheet. Examines the garment. Forms a recommendation under clause 6. May settle up to **$250** and may authorise a re-clean, a re-press or an alteration at our cost without reference to Karen. |
 | **Peter Nguyen, plant operator** | Provides the plant facts — what machine, what programme, what load, what the log says. Does not decide fault and does not speak to the customer about it. |
 | **Anh Tran, alterations** | Advises whether a repair, re-hem, re-line or re-bead is possible and what it would cost us. |
-| **Karen Whitfield, Owner** | Decides **anything over $250**, **anything that goes out in writing**, anything involving the insurer, anything involving Consumer Affairs Victoria, and anything where Sharon and the customer are stuck. |
+| **Karen White, Owner** | Decides **anything over $250**, **anything that goes out in writing**, anything involving the insurer, anything involving Consumer Affairs Victoria, and anything where Sharon and the customer are stuck. |
 
 **Anything in writing is Karen's.** A letter, an email that sets out a position, a text message that concedes or refuses anything — all of it goes out over Karen's name, in the house voice, and none of it is sent by anyone else. A friendly email saying "we'll have a look and get back to you" is fine and is not a position.
 
@@ -645,4 +645,4 @@ Worked in order. Do not skip to the outcome.
 
 ---
 
-*Issued by Karen Whitfield, Owner, Main Street Dry Cleaners, Aveline Holdings Pty Ltd ACN 617 903 558, Shop 4, 118 Hargreaves Street, Bendigo VIC 3550. Version 3, effective 1 March 2026. Review due March 2027.*
+*Issued by Karen White, Owner, Main Street Dry Cleaners, Aveline Holdings Pty Ltd ACN 617 903 558, Shop 4, 118 Hargreaves Street, Bendigo VIC 3550. Version 3, effective 1 March 2026. Review due March 2027.*

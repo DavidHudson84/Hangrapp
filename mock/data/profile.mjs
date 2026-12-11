@@ -93,7 +93,7 @@ export const PROFILE = {
   },
 
   logoDataUrl: LOGO_DATA_URL,
-  ownerName: 'Karen Whitfield',
+  ownerName: 'Karen White',
   ownerTitle: 'Owner',
 
   assistantName: 'Hangr',

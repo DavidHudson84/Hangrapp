@@ -38,7 +38,7 @@ Fixed fictional counterparties — use these exact names:
 - **Trading name:** Main Street Dry Cleaners
 - **Entity:** Aveline Holdings Pty Ltd ACN 617 903 558, ABN 42 617 903 558
 - **Established** 1987. Bought by the current owner in **March 2016**.
-- **Owner:** Karen Whitfield
+- **Owner:** Karen White
 - **Phone:** (03) 5443 8817 · **Email:** hello@mainstreetdrycleaners.com.au
 - **Web:** www.mainstreetdrycleaners.com.au
 - **Tagline:** "Bendigo's since 1987"
@@ -87,7 +87,7 @@ Solvents in use: perchloroethylene, hydrocarbon, and wet cleaning.
 
 ## The people
 
-Karen Whitfield is the **owner** and is not on the staff roster.
+Karen White is the **owner** and is not on the staff roster.
 
 | Name | Role | Award class | Type | Started | Site |
 |---|---|---|---|---|---|

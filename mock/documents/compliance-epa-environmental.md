@@ -2,7 +2,7 @@
 
 **Document:** MSDC-ENV-01 · **Version:** 4.0
 **Issued:** 1 March 2026 · **Next scheduled review:** 1 March 2027
-**Approved by:** Karen Whitfield, Director
+**Approved by:** Karen White, Director
 **Applies to:** Shop 4, 118 Hargreaves Street, Bendigo VIC 3550
 **Entity:** Aveline Holdings Pty Ltd ACN 617 903 558, ABN 42 617 903 558, trading as Main Street Dry Cleaners
 
@@ -47,7 +47,7 @@ travels in that van.
 
 ### 1.3 Who is responsible
 
-**Karen Whitfield, Director**, is accountable. She approves this manual, signs
+**Karen White, Director**, is accountable. She approves this manual, signs
 the annual internal audit, approves capital spending on containment and
 ventilation, decides on notifications under clause 9.5, and is the person who
 must be satisfied that what is written here is what actually happens in the
@@ -62,7 +62,7 @@ spill kits, the waste storage area, the weekly and monthly checks, and the
 entries in the plant registers listed at clause 10.1. He may stop any activity in
 the plant on environmental grounds and is not required to seek approval first.
 Where he is on leave, his duties pass in writing to Marco Rossi for routine
-checks and to Karen Whitfield for anything involving a solvent transfer, a still
+checks and to Karen White for anything involving a solvent transfer, a still
 cycle or a waste consignment.
 
 **Sharon Delaney, Shop Manager**, is responsible for the retail front: keeping
@@ -79,7 +79,7 @@ fall due.
 
 **Every other employee** is responsible for reporting anything they see — an
 odour, a wet patch on the floor, a drip from a coupling, a damaged drum, a
-blocked grille — to Peter Nguyen or Karen Whitfield the same day. Nobody is
+blocked grille — to Peter Nguyen or Karen White the same day. Nobody is
 disciplined for reporting. People are counselled for not reporting.
 
 ---
@@ -336,7 +336,7 @@ classification above.
 
 Anyone who feels light-headed, unusually tired, nauseous or "flat" while working
 near the machine leaves the plant room immediately, tells Peter Nguyen or Karen
-Whitfield, and does not return until the cause has been identified. This is not a
+White, and does not return until the cause has been identified. This is not a
 matter for judgement and it is not a matter of finishing the load first. The
 early symptoms of solvent over-exposure include impaired judgement, which is
 exactly why the rule is written as an instruction rather than left to the person
@@ -364,7 +364,7 @@ monitoring and any written advice about fitness for the role.
 The solvent store is a dedicated, locked, mechanically ventilated compartment at
 the rear of the plant, opening off the Bath Lane loading door and separated from
 the plant room by a 2-hour fire-rated wall. Access is by key held by Karen
-Whitfield and Peter Nguyen only. Nobody else enters unescorted, including
+White and Peter Nguyen only. Nobody else enters unescorted, including
 contractors, delivery drivers and the landlord's agent.
 
 The store holds:
@@ -427,7 +427,7 @@ maximum waste holding at clause 6.4 (2 × 205 L drums, largest container 205 L,
   and whatever anyone believes it to be.
 - The coating is inspected monthly for cracking, lifting, staining or softening
   and the result entered in the bund inspection register. Any defect is reported
-  to Karen Whitfield the same day and the affected bay is emptied of drums until
+  to Karen White the same day and the affected bay is emptied of drums until
   it is repaired.
 
 ### 5.4 Separation and access
@@ -502,7 +502,7 @@ handling purposes.
 
 A drum is rejected on delivery if it is damaged, corroded, weeping, unlabelled,
 mislabelled or arrives without a current safety data sheet. A rejected drum stays
-on the truck. Peter Nguyen or Karen Whitfield may reject a delivery; nobody else
+on the truck. Peter Nguyen or Karen White may reject a delivery; nobody else
 signs for one.
 
 **Decanting.** Transfer of perchloroethylene from drum to machine is by **closed
@@ -869,7 +869,7 @@ to be small.
 
 1. Steps 1 to 3 above, then **evacuate the plant room and the store**. Do not
    attempt clean-up on your own.
-2. Ring Peter Nguyen. If he is not on site, ring Karen Whitfield.
+2. Ring Peter Nguyen. If he is not on site, ring Karen White.
 3. Close the internal door between the plant and the retail front. Consider
    closing the shop; a spill in the plant is a good enough reason to lose an
    afternoon's counter trade.
@@ -890,7 +890,7 @@ on the surface where it can be recovered.
 
 1. Evacuate as at 9.2. Ring 000 if anyone is affected, or if the quantity is
    unknown and continuing.
-2. Ring Karen Whitfield immediately. She, or Peter Nguyen if she is unreachable,
+2. Ring Karen White immediately. She, or Peter Nguyen if she is unreachable,
    makes the notifications at 9.5 — not the person holding the mop.
 3. Block further entry to the drain. Bund the laneway kerb line with socks to
    stop movement toward the stormwater pit.
@@ -922,7 +922,7 @@ the same information in writing for them.
 | Spill to soil, stormwater, the laneway or beyond the boundary | EPA Victoria; City of Greater Bendigo | Same day |
 | Notifiable incident involving death, serious injury or exposure requiring medical treatment | WorkSafe Victoria, 13 23 60 | Immediately, and the site preserved |
 | Fire, unknown or continuing release, or anyone overcome | 000 | Immediately |
-| Any incident above | Karen Whitfield | Immediately |
+| Any incident above | Karen White | Immediately |
 | Any incident above | Hargreaves & Locke Insurance Brokers, Bendigo | Within 48 hours |
 | Any incident involving waste | Sovereign Environmental Services | Same day |
 | Any incident affecting the tenancy or the building | Castleton Property Group, for the Rowe Family Trust | Same day |
@@ -934,7 +934,7 @@ is an offence, and a much harder conversation later about what we knew and when.
 ### 9.6 The incident record
 
 Every spill, however small, and every near miss is recorded on the Appendix A
-form within 24 hours by the person who dealt with it. Karen Whitfield reviews and
+form within 24 hours by the person who dealt with it. Karen White reviews and
 signs every form.
 
 The record must state what happened; the substance and quantity; what was done;
@@ -964,14 +964,14 @@ the same thing keeps happening in a different disguise.
 | Waste tracking records and certificates | Nadia Farrell | Each consignment | 7 years |
 | Trade waste sample results | Nadia Farrell | Annually | 7 years |
 | Chemical register and SDS set (Appendix B) | Nadia Farrell | Reviewed annually | Current, SDS 30 years |
-| Spill and incident reports (Appendix A) | Karen Whitfield | Each event | 30 years |
-| Health monitoring records | Karen Whitfield | Per schedule | 30 years |
+| Spill and incident reports (Appendix A) | Karen White | Each event | 30 years |
+| Health monitoring records | Karen White | Per schedule | 30 years |
 | Training and induction records | Nadia Farrell | Each session | 7 years after departure |
 | Ventilation flow verification | Nadia Farrell | Annually | 7 years |
 | Boiler combustion report | Nadia Farrell | Annually | 7 years |
 | Contractor permission and insurance evidence | Nadia Farrell | Annually | 7 years |
-| Change review (clause 10.4) | Karen Whitfield | Each change | Permanent |
-| Internal audit report | Karen Whitfield | Annually | Permanent |
+| Change review (clause 10.4) | Karen White | Each change | Permanent |
+| Internal audit report | Karen White | Annually | Permanent |
 
 Registers are kept on paper in the plant on pre-printed forms, entered to the
 office system weekly by Nadia Farrell, and backed up with the rest of the
@@ -980,7 +980,7 @@ convenience, not the record.
 
 ### 10.2 The annual internal audit
 
-Conducted each **March** by Karen Whitfield with Peter Nguyen, against this manual
+Conducted each **March** by Karen White with Peter Nguyen, against this manual
 clause by clause. Every clause is marked compliant, non-compliant or observation.
 Every non-compliance gets an action, an owner and a due date, and those actions
 are closed out and signed. The report is not filed until every action is closed,
@@ -1017,7 +1017,7 @@ the ventilation or to the store; a change to the trade waste discharge; a change
 of waste contractor; or a material change in volume, such as taking on a new
 commercial contract. The review identifies what could go wrong, what controls
 apply, whether any threshold or permission position moves, and what in this
-manual has to change. Karen Whitfield signs it **before** the change is made, not
+manual has to change. Karen White signs it **before** the change is made, not
 after.
 
 ---
@@ -1047,7 +1047,7 @@ internal door for any reason.
 | Counter and retail — Sharon Delaney, Emma Sutton, Chloe Barnes | Awareness induction; evacuation; who to call; no entry to the store | Every 2 years |
 | Driver — Dylan Pearce | Awareness induction; laneway loading rules; no carriage of chemicals or waste in the van | Annually |
 | Office — Nadia Farrell | Records, retention, waste tracking paperwork, calendar | Every 2 years |
-| Owner — Karen Whitfield | Full manual; duty holder obligations; notification decision-making | Annually |
+| Owner — Karen White | Full manual; duty holder obligations; notification decision-making | Annually |
 
 Alterations staff (Anh Tran) and drop store staff (Rebecca Toomey) receive the
 awareness induction only, reflecting that neither works in the plant. Refresher
@@ -1060,7 +1060,7 @@ audit.
 Any contractor working in the plant is given the induction, is escorted in the
 store, and provides a safe work method statement for hot work, confined space
 work or work on the ventilation. Hot work anywhere in the plant requires a written
-permit from Karen Whitfield, with the machines shut down and purged, the solvent
+permit from Karen White, with the machines shut down and purged, the solvent
 store closed, and a fire watch maintained for 30 minutes after work stops.
 
 Service technicians attending the Union XL-800 are specifically briefed that
@@ -1126,7 +1126,7 @@ EPA Victoria  YES / NO / N/A   Time: ________  Reference: ____________
 Coliban Water  YES / NO / N/A  Time: ________  Reference: ____________
 WorkSafe Victoria  YES / NO / N/A  Time: ________  Reference: ____________
 000  YES / NO / N/A  Time: ________
-Karen Whitfield  Time: ________   Broker notified: ____/____/________
+Karen White  Time: ________   Broker notified: ____/____/________
 
 Root cause (not "operator error"):
 ________________________________________________________________
@@ -1138,7 +1138,7 @@ Owner: ____________________  Due: ____/____/________  Closed: ____/____/________
 
 Reporter signature: ____________________  Date: ____/____/________
 Peter Nguyen: ____________________  Date: ____/____/________
-Karen Whitfield: ____________________  Date: ____/____/________
+Karen White: ____________________  Date: ____/____/________
 
 ---
 
@@ -1218,7 +1218,7 @@ in both spill kits.
 
 **City of Greater Bendigo:** (03) 5434 6000
 
-**Karen Whitfield, Director** — mobile on the board at the store door. After
+**Karen White, Director** — mobile on the board at the store door. After
 hours, always.
 
 **Peter Nguyen, Plant Operator** — mobile on the board at the store door.
@@ -1243,7 +1243,7 @@ affecting the building or the laneway.
 
 **Approved:**
 
-Karen Whitfield, Director, Aveline Holdings Pty Ltd — 1 March 2026
+Karen White, Director, Aveline Holdings Pty Ltd — 1 March 2026
 
 **Acknowledged as plant duty holder:**
 

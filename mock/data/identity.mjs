@@ -17,7 +17,7 @@ export const SITE_DROP = 'Kangaroo Flat';
 export const TODAY = '2026-08-26';
 
 export const USERS = [
-  { key: 'karen',   id: '9fd9feee-078b-4811-81ce-8c1558efa005', email: 'karen@'   + DOMAIN, role: 'owner',   name: 'Karen Whitfield' },
+  { key: 'karen',   id: '9fd9feee-078b-4811-81ce-8c1558efa005', email: 'karen@'   + DOMAIN, role: 'owner',   name: 'Karen White' },
   { key: 'nadia',   id: '15b59a4c-6ed7-47d6-b73b-7362717d1c56', email: 'nadia@'   + DOMAIN, role: 'admin',   name: 'Nadia Farrell'  },
   { key: 'sharon',  id: 'ad1ef144-2dec-440c-baa2-59bb9de716b2', email: 'sharon@'  + DOMAIN, role: 'manager', name: 'Sharon Delaney' },
   { key: 'emma',    id: 'ce35c68f-d2c4-4fbf-a564-adc964ebf83d', email: 'emma@'    + DOMAIN, role: 'staff',   name: 'Emma Sutton'    },

@@ -8,7 +8,7 @@ Retail Leases Act 2003 (Vic)
 
 **Tenant:** Aveline Holdings Pty Ltd ACN 617 903 558 trading as Main Street Dry Cleaners
 
-**Guarantor:** Karen Louise Whitfield
+**Guarantor:** Karen Louise White
 
 Prepared by Castleton Property Group, 2/41 View Street, Bendigo VIC 3550, as managing agent for the Landlord. Date of lease: 14 February 2024.
 
@@ -20,7 +20,7 @@ Prepared by Castleton Property Group, 2/41 View Street, Bendigo VIC 3550, as man
 |---|---|
 | 1. Landlord | Rowe Nominees Pty Ltd ACN 094 771 226 as trustee for The Rowe Family Trust, c/- Castleton Property Group, 2/41 View Street, Bendigo VIC 3550 |
 | 2. Tenant | Aveline Holdings Pty Ltd ACN 617 903 558, ABN 42 617 903 558, trading as Main Street Dry Cleaners, of Shop 4, 118 Hargreaves Street, Bendigo VIC 3550 |
-| 3. Guarantor | Karen Louise Whitfield of 14 Rosalind Court, Strathdale VIC 3550 |
+| 3. Guarantor | Karen Louise White of 14 Rosalind Court, Strathdale VIC 3550 |
 | 4. Building | The building and land known as 118 Hargreaves Street, Bendigo VIC 3550, being the land in certificate of title volume 10884 folio 552 |
 | 5. Premises | Shop 4, 118 Hargreaves Street, Bendigo VIC 3550, being the area hatched on the plan in Annexure A: 214 m² in total, comprising 46 m² of retail shop fronting Hargreaves Street and 168 m² of plant room, store and staff amenities behind it, together with the right of access to and from the rear loading door off Bath Lane |
 | 6. Lettable area of Premises | 214 m² |
@@ -642,14 +642,14 @@ Date: 14/02/2024
 
 **Signed by Aveline Holdings Pty Ltd ACN 617 903 558** in accordance with section 127(2) of the Corporations Act 2001 (Cth) by its sole director and sole company secretary:
 
-Signature: *K. L. Whitfield*
-Name: Karen Louise Whitfield
+Signature: *K. L. White*
+Name: Karen Louise White
 Date: 14/02/2024
 
 **Signed by the Guarantor** in the presence of a witness:
 
-Signature of Guarantor: *K. L. Whitfield*
-Name: Karen Louise Whitfield
+Signature of Guarantor: *K. L. White*
+Name: Karen Louise White
 Date: 14/02/2024
 
 Signature of witness: *T. R. Callaghan*

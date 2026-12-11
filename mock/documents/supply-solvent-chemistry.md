@@ -128,7 +128,7 @@ an Order Acknowledgement.
 
 The Customer must nominate in writing the persons authorised to place orders on
 its account. As at the date of Schedule B the authorised persons are Karen
-Whitfield, Nadia Farrell and Peter Nguyen. The Supplier may accept an order from
+White, Nadia Farrell and Peter Nguyen. The Supplier may accept an order from
 any person who identifies themselves as one of the authorised persons and is not
 obliged to verify their authority.
 
@@ -583,7 +583,7 @@ except where a credit note has been issued by the Supplier.
 
 ### 7.6 Guarantee
 
-In consideration of the Supplier agreeing to supply on credit, Karen Whitfield
+In consideration of the Supplier agreeing to supply on credit, Karen White
 of Bendigo, Victoria, as director of the Customer, guarantees to the Supplier
 the due and punctual payment of all amounts owing by the Customer under this
 Agreement and indemnifies the Supplier against loss arising from the Customer's
@@ -767,13 +767,13 @@ sole director in accordance with section 127(1)(c) of the Corporations Act 2001
 
 Signature: ______________________________
 
-Name: Karen Whitfield
+Name: Karen White
 
 Position: Director and Secretary
 
 Date: 22/03/2024
 
-Signed by **Karen Whitfield** as guarantor under clause 7.6 in the presence of:
+Signed by **Karen White** as guarantor under clause 7.6 in the presence of:
 
 Guarantor signature: ______________________________
 
@@ -853,7 +853,7 @@ on-call Collection under clause 5.5.
 | Collection point | Bunded solvent store, 6 m inside roller door 2 |
 | Trained Receivers | P. Nguyen (primary), M. Rossi (secondary) |
 | Account contact | N. Farrell, office administrator |
-| Site contact out of hours | K. Whitfield, director |
+| Site contact out of hours | K. White, director |
 | Site telephone | (03) 5443 8817 |
 | Supplier order desk | Campbellfield, orders@solvexchemicals.com.au |
 | Supplier emergency line | 1800 SOLVEX, 24 hours |

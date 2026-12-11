@@ -2,7 +2,7 @@
 
 **Document:** MSDC-BR-01 · **Version:** 3.0
 **Issued:** 1 February 2026 · **Next review:** 1 February 2027
-**Approved by:** Karen Whitfield, Director
+**Approved by:** Karen White, Director
 **Main Street Dry Cleaners** — Aveline Holdings Pty Ltd ACN 617 903 558
 Shop 4, 118 Hargreaves Street, Bendigo VIC 3550 · (03) 5443 8817
 hello@mainstreetdrycleaners.com.au · www.mainstreetdrycleaners.com.au
@@ -23,7 +23,7 @@ claims sections).
 ### 1.1 The business
 
 Main Street Dry Cleaners has been cleaning for Bendigo since **1987**. Karen
-Whitfield bought it in **March 2016**. There are two sites: the Hargreaves Street
+White bought it in **March 2016**. There are two sites: the Hargreaves Street
 shop, which is also the plant, and the Kangaroo Flat drop store at Lansell
 Square. About 1,050 garments a week go through the plant in an ordinary week and
 about 1,400 in the September to November peak.
@@ -674,7 +674,7 @@ When a garment has been lost or damaged in our care.
 
 **The rule.** Anything going to a customer about a claim — a lost garment, a
 damaged garment, a dispute over money, an insurance matter — is **written by Karen
-Whitfield or Sharon Delaney and by nobody else.** Not by counter staff, not by the
+White or Sharon Delaney and by nobody else.** Not by counter staff, not by the
 office, not by a supplier, not by a template. Anyone else who is asked for one
 says "I'll have Karen ring you today" and then makes sure Karen knows. Every
 claim letter is copied to Hargreaves & Locke where the matter may become an
@@ -729,7 +729,7 @@ contact details. Nadia does the check; Karen approves any copy change.
 For most customers this is the website. Both locations have a profile and both
 are claimed.
 
-- **Nadia Farrell updates it. Karen Whitfield approves any change to the
+- **Nadia Farrell updates it. Karen White approves any change to the
   description, the category or the services list.** Nobody else has access.
 - Hours are correct including every public holiday, entered at least seven days
   ahead. Melbourne Cup Day, Bendigo Cup and the Easter closures are entered every
@@ -773,7 +773,7 @@ anything about it."**
 > review. I'm at the shop most days and my direct line is (03) 5443 8817. Please
 > ask for me.
 >
-> Karen Whitfield, owner
+> Karen White, owner
 
 Note what it does not do. It does not say what the garment was, what the fabric
 was, what we think happened, what the customer was told at intake, or what our
@@ -964,23 +964,23 @@ Sharon" and go and get Sharon.
 
 | Item | Prepared by | Approved by |
 |---|---|---|
-| Logo artwork, palette, typography | External designer | Karen Whitfield |
-| Signage — new, altered or relocated | Signwriter's proof | Karen Whitfield, plus landlord and centre consent |
-| Price list, printed or on the website | Nadia Farrell | Karen Whitfield |
-| Website copy changes | Nadia Farrell | Karen Whitfield |
+| Logo artwork, palette, typography | External designer | Karen White |
+| Signage — new, altered or relocated | Signwriter's proof | Karen White, plus landlord and centre consent |
+| Price list, printed or on the website | Nadia Farrell | Karen White |
+| Website copy changes | Nadia Farrell | Karen White |
 | Google Business Profile — hours, photographs, posts | Nadia Farrell | Nadia Farrell |
-| Google Business Profile — description, category, services | Nadia Farrell | Karen Whitfield |
+| Google Business Profile — description, category, services | Nadia Farrell | Karen White |
 | Review responses, positive | Nadia Farrell or Sharon Delaney | — |
-| Review responses, negative | Karen Whitfield or Sharon Delaney | Karen Whitfield |
-| Social posts | Nadia Farrell | Karen Whitfield |
-| Photography, and consent records | Nadia Farrell | Karen Whitfield |
-| Quotes over $500 | Sharon Delaney | Karen Whitfield |
-| Claim letters and damage correspondence | Karen Whitfield or Sharon Delaney | Karen Whitfield |
-| At-risk authorisation form, wording changes | Sharon Delaney | Karen Whitfield |
-| Counter script and induction to it | Sharon Delaney | Karen Whitfield |
-| Uniforms and badges | Sharon Delaney | Karen Whitfield |
-| Garment bags, hangers, printed consumables | Nadia Farrell, with Trentham Packaging | Karen Whitfield |
-| This document | Karen Whitfield | Karen Whitfield |
+| Review responses, negative | Karen White or Sharon Delaney | Karen White |
+| Social posts | Nadia Farrell | Karen White |
+| Photography, and consent records | Nadia Farrell | Karen White |
+| Quotes over $500 | Sharon Delaney | Karen White |
+| Claim letters and damage correspondence | Karen White or Sharon Delaney | Karen White |
+| At-risk authorisation form, wording changes | Sharon Delaney | Karen White |
+| Counter script and induction to it | Sharon Delaney | Karen White |
+| Uniforms and badges | Sharon Delaney | Karen White |
+| Garment bags, hangers, printed consumables | Nadia Farrell, with Trentham Packaging | Karen White |
+| This document | Karen White | Karen White |
 
 Where a supplier's proof is involved, the proof is signed and dated and the signed
 copy is filed. A verbal approval is not an approval.
@@ -1001,7 +1001,7 @@ and well clear of the September to November peak. The review covers:
 - anything that has drifted, been improvised or been done "just this once" and
   then kept.
 
-Karen Whitfield approves the reviewed version and the version number goes up.
+Karen White approves the reviewed version and the version number goes up.
 Superseded versions are kept.
 
 ### 12.3 If in doubt
@@ -1017,7 +1017,7 @@ morning.
 
 ---
 
-**Approved:** Karen Whitfield, Director, Aveline Holdings Pty Ltd — 1 February 2026
+**Approved:** Karen White, Director, Aveline Holdings Pty Ltd — 1 February 2026
 
 *Controlled document. The current version is the one held in the office. Master
 artwork, font files and the consumables specification are held with it. Printed

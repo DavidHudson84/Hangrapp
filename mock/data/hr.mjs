@@ -60,7 +60,7 @@ export const HR_LETTERS = [
       site: SITE_MAIN,
       issue: 'Failure to complete the daily function test of the two-hand controls and guard interlocks on the press line, and failure to complete the weekly test record.',
       incidentDates: '18 May, 26 May, 2 June and 8 June 2026',
-      witnesses: 'Karen Whitfield observed the 8 June instance directly. Sharon Delaney present at the 12 May discussion.',
+      witnesses: 'Karen White observed the 8 June instance directly. Sharon Delaney present at the 12 May discussion.',
       policyBreached: 'Daily start-up checklist; the guard and two-hand control function test required by the Sankosha press line manual and by the plant WHS procedure.',
       impact: 'A two-hand control fails silently. The test is the only thing that finds the failure before a hand is in the press.',
       priorWarnings: 'None in writing. Two verbal discussions — 21 April 2026 at the toolbox meeting, and 12 May 2026 one to one.',

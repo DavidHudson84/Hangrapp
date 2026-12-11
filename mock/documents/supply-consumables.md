@@ -105,7 +105,7 @@ clause 9.2 and clause 10.
 
 ### 3.3 Order authority
 
-The persons authorised to order on the account are Karen Whitfield, Nadia
+The persons authorised to order on the account are Karen White, Nadia
 Farrell and Sharon Delaney. The Supplier may accept an order from any person at
 either site who identifies as one of the authorised persons and is not obliged
 to verify their authority. The Customer must notify the Supplier in writing of
@@ -571,7 +571,7 @@ sole director in accordance with section 127(1)(c) of the Corporations Act 2001
 
 Signature: ______________________________
 
-Name: Karen Whitfield
+Name: Karen White
 
 Position: Director and Secretary
 
@@ -688,4 +688,4 @@ $3,415.20 in Top-Up Orders.
 | Title to plate | Passed to the Customer 14/03/2026 |
 | Minimum run | 5,000 m polythene or 5,000 gown bags |
 | Lead time | 6 weeks from written proof approval |
-| Proof approved by | K. Whitfield, 07/03/2025 |
+| Proof approved by | K. White, 07/03/2025 |
