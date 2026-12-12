@@ -434,5 +434,28 @@ ok(`${reserved.size} reserved codes found, none explained as real`,
    explained.length === 0,
    explained.length ? explained.join(', ') + ' — the manual says these are never generated' : '');
 
+// ---- Common answers: the drop-downs under the forms. ----
+{
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(lift('const', 'QP_LISTS') + '\n' + lift('const', 'QP_FIELDS') + '\n' + lift('function', 'qpApply')
+    + '\nthis.QP_LISTS = QP_LISTS; this.QP_FIELDS = QP_FIELDS; this.qpApply = qpApply;', ctx);
+  const { QP_LISTS, QP_FIELDS, qpApply } = ctx;
+  ok('every common-answer field names a list that exists',
+     QP_FIELDS.every(([, k]) => QP_LISTS[k]),
+     QP_FIELDS.filter(([, k]) => !QP_LISTS[k]).map(([s]) => s).join(', '));
+  ok('no Hangr list of TAB references (only the business\'s own)', QP_LISTS.tab.items.length === 0);
+  ok('a one-answer pick replaces, a several-answer pick adds once',
+     qpApply('Casual', 'Part-time', 'one') === 'Part-time'
+     && qpApply('Wool', 'Silk', 'many') === 'Wool, Silk'
+     && qpApply('Wool, Silk', 'Silk', 'many') === 'Wool, Silk'
+     && qpApply('', 'Wool', 'many') === 'Wool');
+  ok('a sentence pick starts a new line in a big box',
+     qpApply('Customer rang.', 'Photographed it', 'sentence') === 'Customer rang.\nPhotographed it. ');
+  const factKeys = new Set([...src.matchAll(/\{ k: '([A-Za-z]+)',\s+l: /g)].map(m => m[1]));
+  const missing = QP_FIELDS.map(([s]) => /data-fact="(\w+)"/.exec(s)).filter(Boolean).map(m => m[1]).filter(k => !factKeys.has(k));
+  ok('every letter fact with a drop-down is a real letter fact', missing.length === 0, missing.join(', '));
+}
+
 console.log(`\n${pass} passed, ${fails.length} failed\n`);
 if (fails.length) { fails.forEach(f => console.log('  x ' + f)); console.log(''); process.exit(1); }

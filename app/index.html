@@ -355,6 +355,10 @@
   .facts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
   .fact label { display: block; font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
   .fact input { width: 100%; padding: 8px 10px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--paper); font-size: 14px; color: var(--ink); }
+  .qp-select { display: block; width: auto !important; min-width: 0; max-width: 100%; margin-top: 4px; padding: 2px 0 !important; border: 0 !important; background: transparent none !important; box-shadow: none !important; -webkit-appearance: none; appearance: none; color: var(--muted); font-size: 12px; height: auto; cursor: pointer; }
+  .qp-select option, .qp-select optgroup { color: var(--ink); background: var(--surface); }
+  .qp-select:hover, .qp-select:focus { color: var(--ink); outline: none; text-decoration: underline; }
+  .qp-select:disabled { display: none; }
   .fact input:focus { outline: none; border-color: var(--accent); background: var(--surface); }
   .fact.missing input { border-color: #d97706; background: rgba(217,119,6,.06); }
   .fact.missing label { color: #b45309; }
@@ -1101,6 +1105,7 @@ const state = {
   claimSuggest: null,
   problems: [],
   letters: [],
+  quickPicks: {},
   staff: [],
   training: [],
   // The practical half of a course that has one. Separate records rather than a
@@ -1727,6 +1732,184 @@ function uiAlert(message, title) {
   return uiModal({ title: title || 'Heads up', message: message, confirmLabel: 'OK', cancelLabel: null });
 }
 
+// ===== Common answers =====
+// A "Common answers" drop-down under the questions staff keep typing the same few
+// things into. Picking one writes the wording into the box, where it is edited like
+// anything else; free typing always stays. Hangr's own lists live here and change
+// only when David approves new wording (plans/2026-12-11-common-answer-dropdowns.md
+// in the AIOS workspace). Under them sit the business's own answers, kept in its
+// business record as state.quickPicks { list: [text] }: owners, admins and managers
+// add and remove them (the same 'claims' capability the state function checks),
+// staff use them. Staff names, sites and brands come from the business's own data.
+//   mode 'one'      a pick replaces what is in the box
+//   mode 'many'     a pick is added after a comma
+//   mode 'sentence' a pick is added on a new line, as a sentence to finish
+const QP_LISTS = {
+  garment: { mode: 'many', items: ['Suit', 'Suit jacket or blazer', 'Trousers', 'Skirt', 'Dress', 'Evening or formal gown', 'Wedding gown', 'Shirt', 'Blouse', 'Knitwear or jumper', 'Coat or overcoat', 'Puffer or down jacket', 'Leather or suede jacket', 'Tie', 'School uniform', 'Work uniform', 'Doona or quilt', 'Blanket', 'Curtains', 'Cushion covers', 'Rug'] },
+  colour: { mode: 'many', items: ['Black', 'Navy', 'Charcoal', 'Grey', 'White', 'Ivory or cream', 'Beige or camel', 'Brown', 'Red', 'Pink', 'Green', 'Blue', 'Multi-coloured or print'] },
+  style: { mode: 'many', items: ['Business', 'Evening or formal', 'Casual', 'Bridal', 'School uniform', 'Work uniform', 'Sportswear'] },
+  features: { mode: 'many', items: ['Beading or sequins', 'Leather or suede trim', 'Bonded or glued seams', 'Metallic print or foil', 'Pleats', 'Contrast piping', 'Fur or faux fur trim', 'Embroidery', 'Monogram'] },
+  problem: { mode: 'many', items: ['Colour has faded or gone patchy', 'Dye has bled or transferred onto another area', 'Shrunk or lost its shape', 'A stain is still there after cleaning', 'Hole, tear or seam has come apart', 'Beads, sequins or trim have come off or been damaged', 'Coating, glue or bonding has bubbled or peeled', 'Pilling, shine or rubbing on the surface', 'Down or filling has clumped', 'Smell after cleaning', 'Press mark, shine or double crease', 'Button missing or broken', 'Item or part of it missing (belt, button, lining)', "Customer says it wasn't like this when brought in"] },
+  done: { mode: 'many', items: ['Looked at it with the customer at the counter', 'Manager checked it in daylight', 'Photographed it', 'Checked the docket and intake notes', 'Checked the machine log and the programme used', 'Sent it back for a re-clean or re-press', 'Tried stain removal again, with a partial result', 'Holding the garment; not returned yet', 'Called the customer to explain', 'Sent to Hangr Lab for testing', 'Nothing yet'] },
+  wants: { mode: 'many', items: ['Full replacement at the purchase price', 'The cost of a repair', 'A refund of the cleaning charge', 'A re-clean at no charge', 'A repair or alteration at our cost', 'An explanation in writing', 'An apology', "Hasn't said yet"] },
+  next: { mode: 'many', items: ['Re-clean or re-press at no charge', 'Refund the cleaning charge', 'Offer a settlement worked out with the Fair Claims Guide', "Decline: the fault is the manufacturer's (fabric or care label)", 'Decline: damage was there before, or caused by wear or treatment at home', 'Send to Hangr Lab for an independent test', 'Return it to the retailer with our findings', 'Draft a letter', 'Manager to call the customer'] },
+  fabric: { mode: 'many', items: ['Wool', 'Wool blend', 'Cashmere', 'Silk', 'Linen', 'Cotton', 'Viscose or rayon', 'Acetate', 'Polyester', 'Nylon', 'Elastane blend', 'Leather', 'Suede', 'Down', 'Polyurethane (PU) coated'] },
+  priorCleans: { mode: 'one', items: ['First clean with us', 'Cleaned by us before with no problem', 'Cleaned elsewhere before', 'Not known'] },
+  method: { mode: 'many', items: ['Dry cleaned in hydrocarbon, normal', 'Dry cleaned in hydrocarbon, delicate', 'Dry cleaned in perc, normal', 'Dry cleaned in perc, delicate', 'Professional wet clean', 'Laundered', 'Spotting only', 'Pressed only', 'Sent to a specialist cleaner'] },
+  precautions: { mode: 'many', items: ['Turned inside out', 'Net bag', 'Short cycle', 'Low heat, no tumble', 'Buttons or trims covered or removed', 'Pressed through a cloth', 'Tested on a hidden seam first', 'None needed'] },
+  gentler: { mode: 'one', items: ['Yes, gentler than the label allows', 'The same as the label', 'No, harsher than the label (explain)'] },
+  careLabel: { mode: 'many', items: ['Dry clean only', 'Dry clean, perc (P)', 'Dry clean, hydrocarbon only (F)', 'Professional wet clean (W)', 'Hand wash only', 'Machine wash cold', 'Do not dry clean', 'Do not wash', 'No care label'] },
+  labelCondition: { mode: 'one', items: ['Intact and clear', 'Missing or cut out', "Can't be read", 'Words and symbols disagree', "Doesn't meet the Australian care labelling standard"] },
+  tags: { mode: 'many', items: ['At-risk tag applied', 'Pre-existing damage noted on the docket', 'Signed at-risk authorisation on file', 'No tag'] },
+  noticed: { mode: 'one', items: ['Our staff, before it went back', 'Customer at collection', 'Customer after taking it home (say when)'] },
+  photos: { mode: 'one', items: ['At intake and after', 'After only', 'None'] },
+  yesNo: { mode: 'one', items: ['Yes', 'No'] },
+  customerClaim: { mode: 'many', items: ['Says it was fine when brought in', 'Says we used the wrong process', "Says it is ruined and can't be worn", 'Says it came back with something missing'] },
+  preExisting: { mode: 'many', items: ['Stain', 'Fading', 'Pilling', 'Small hole', 'Loose seam', 'Missing button', 'Worn cuffs or collar', 'Shine', 'None seen'] },
+  atRisk: { mode: 'many', items: ['Beading', 'Sequins', 'PU or vinyl coating', 'Leather or suede trim', 'Bonded or glued seams', 'Metallic foil or print', 'Plastic buttons', 'Shoulder pads', 'Pleats', 'Age or fragile fabric'] },
+  service: { mode: 'many', items: ['Dry clean', 'Dry clean and press', 'Press only', 'Wet clean', 'Stain removal', 'Wedding gown clean and preserve', 'Alteration or repair'] },
+  risks: { mode: 'many', items: ['Colour may fade or bleed', 'May shrink', 'Beads or sequins may come loose or be damaged', 'Coating may peel or bubble', 'Stain may not come out fully', 'Trims may discolour'] },
+  role: { mode: 'many', items: ['Counter and customer service', 'Presser', 'Dry cleaning machine operator', 'Spotter', 'Laundry hand', 'Driver', 'Alterations and repairs', 'Supervisor', 'Store manager'] },
+  employmentType: { mode: 'one', items: ['Full-time', 'Part-time', 'Casual'] },
+  issue: { mode: 'many', items: ['Lateness', 'Absence without notice', 'Not following procedures', 'Poor quality work', 'Rude to customers', 'Conflict with co-workers', 'Safety breach', 'Personal phone use during work', 'Cash handling discrepancy'] },
+  policy: { mode: 'many', items: ['Attendance and punctuality policy', 'Code of conduct', 'Safe work procedure', 'Cash handling procedure', 'Customer service standards', 'Mobile phone policy'] },
+  warnings: { mode: 'many', items: ['None', 'Verbal warning on (date)', 'First written warning on (date)', 'Final written warning on (date)'] },
+  supportPerson: { mode: 'one', items: ['Offered and attended', 'Offered and declined', 'Not yet offered'] },
+  consequence: { mode: 'one', items: ['Further disciplinary action, which may include a final written warning', 'Further disciplinary action, which may include termination of employment'] },
+  // No Hangr list on purpose: a ready-made list of TAB numbers would be the app
+  // inventing sources. Only the business's own saved references appear.
+  tab: { mode: 'one', items: [] },
+  // Filled from the business's own data (see qpExtra).
+  roster: { mode: 'one', items: [], extra: 'roster' },
+  rosterMany: { mode: 'many', items: [], extra: 'roster', own: 'roster' },
+  sites: { mode: 'one', items: [], extra: 'sites' },
+  brand: { mode: 'one', items: [], extra: 'brands' }
+};
+// Which box gets which list. A sentence list is the same wording used as the start
+// of a sentence in a big box.
+const QP_FIELDS = [
+  ['[data-problem="takenBy"]', 'roster'], ['[data-problem="garment"]', 'garment'], ['[data-problem="colour"]', 'colour'],
+  ['[data-problem="brand"]', 'brand'], ['[data-problem="style"]', 'style'], ['[data-problem="identifying"]', 'features'],
+  ['[data-problem="whatHappened"]', 'problem', 'sentence'], ['[data-problem="actionTaken"]', 'done', 'sentence'],
+  ['[data-problem="customerWants"]', 'wants', 'sentence'], ['[data-problem="recommended"]', 'next', 'sentence'],
+  ['[data-fact="garment"]', 'garment'], ['[data-fact="fabric"]', 'fabric'], ['[data-fact="priorCleans"]', 'priorCleans'],
+  ['[data-fact="site"]', 'sites'], ['[data-fact="method"]', 'method'], ['[data-fact="methodProposed"]', 'method'],
+  ['[data-fact="precautions"]', 'precautions'], ['[data-fact="gentler"]', 'gentler'], ['[data-fact="careLabel"]', 'careLabel'],
+  ['[data-fact="labelCondition"]', 'labelCondition'], ['[data-fact="labelPresent"]', 'labelCondition'],
+  ['[data-fact="intakeInspector"]', 'roster'], ['[data-fact="tags"]', 'tags'], ['[data-fact="faultNoticedBy"]', 'noticed'],
+  ['[data-fact="photos"]', 'photos'], ['[data-fact="photosTaken"]', 'yesNo'], ['[data-fact="damage"]', 'problem'],
+  ['[data-fact="customerClaim"]', 'customerClaim'], ['[data-fact="remedySought"]', 'wants'],
+  ['[data-fact="preExisting"]', 'preExisting'], ['[data-fact="atRiskFeatures"]', 'atRisk'], ['[data-fact="serviceAsked"]', 'service'],
+  ['[data-fact="risksExplained"]', 'risks'], ['[data-fact="staffMember"]', 'roster'], ['[data-fact="staffName"]', 'roster'],
+  ['[data-fact="role"]', 'role'], ['[data-fact="employmentType"]', 'employmentType'], ['[data-fact="issue"]', 'issue'],
+  ['[data-fact="witnesses"]', 'rosterMany'], ['[data-fact="policyBreached"]', 'policy'], ['[data-fact="priorWarnings"]', 'warnings'],
+  ['[data-fact="supportPerson"]', 'supportPerson'], ['[data-fact="consequence"]', 'consequence'],
+  ['[data-cfield="brand"]', 'brand'], ['[data-cfield="fabric"]', 'fabric'], ['[data-cfield="colour"]', 'colour'], ['[data-cfield="tab"]', 'tab'],
+  ['#lab-garment', 'garment'], ['#lab-fault', 'problem'], ['#lab-care_label', 'careLabel'], ['#lab-composition', 'fabric'],
+  ['#lab-colour', 'colour'], ['#lab-what_happened', 'problem', 'sentence']
+];
+// What a pick does to the text already in the box.
+function qpApply(current, pick, mode) {
+  const cur = String(current || '').trim();
+  if (!cur || mode === 'one') return pick;
+  if (cur.split(mode === 'sentence' ? /\n/ : /,\s*/).map(s => s.trim()).includes(pick)) return cur;
+  if (mode === 'sentence') return cur + '\n' + pick + (/[.!?)]$/.test(pick) ? ' ' : '. ');
+  return cur + ', ' + pick;
+}
+function qpExtra(kind) {
+  const uniq = a => Array.from(new Set(a.map(x => String(x || '').trim()).filter(Boolean)));
+  try {
+    if (kind === 'roster') return uniq((state.staff || []).map(s => s.name)).sort();
+    if (kind === 'sites') return uniq(((state.profile || {}).sites || []).map(s => s.name));
+    if (kind === 'brands') return uniq([].concat((state.problems || []).map(p => p.brand),
+      (state.claims || []).filter(c => !c.deleted).map(c => (typeof claimView === 'function' ? claimView(c) : c).brand))).sort().slice(0, 60);
+  } catch (e) { /* a list that can't be built just isn't offered */ }
+  return [];
+}
+const qpOwnKey = (key) => (QP_LISTS[key] && QP_LISTS[key].own) || key;
+const qpOwn = (key) => ((state.quickPicks || {})[qpOwnKey(key)] || []).filter(Boolean);
+const qpCanEdit = () => can('claims');
+function qpSelectHtml(key) {
+  const L = QP_LISTS[key], own = qpOwn(key), extra = L.extra ? qpExtra(L.extra) : [];
+  const edit = qpCanEdit() && !L.extra;
+  if (!L.items.length && !extra.length && !own.length && !edit) return '';
+  const opts = a => a.map(x => `<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join('');
+  const groupName = { roster: 'Your staff', sites: 'Your sites', brands: 'Used before' }[L.extra] || '';
+  return `<option value="">Common answers ▾</option>`
+    + (L.items.length ? `<optgroup label="Hangr">${opts(L.items)}</optgroup>` : '')
+    + (extra.length ? `<optgroup label="${groupName}">${opts(extra)}</optgroup>` : '')
+    + (own.length ? `<optgroup label="Your own answers">${opts(own)}</optgroup>` : '')
+    + (edit ? `<optgroup label="Change your answers"><option value="__add">+ Save what's in the box as one of your answers</option>${own.length ? '<option value="__remove">Remove one of your answers…</option>' : ''}</optgroup>` : '');
+}
+async function qpAdd(key, el) {
+  const text = String(el.value || '').trim().replace(/\s+/g, ' ').slice(0, 300);
+  if (!text) { uiAlert('Type the answer in the box first, then save it from here.', 'Nothing to save'); return; }
+  const k = qpOwnKey(key), all = QP_LISTS[key].items.concat(qpOwn(key));
+  if (all.includes(text)) { uiAlert('That one is already in the list.', 'Already there'); return; }
+  state.quickPicks = Object.assign({}, state.quickPicks || {});
+  state.quickPicks[k] = qpOwn(key).concat(text);
+  persistState();
+  qpRefresh();
+  uiAlert('Saved. Everyone in your business will see it in this list.', 'Answer saved');
+}
+async function qpRemove(key) {
+  const own = qpOwn(key);
+  const kept = await new Promise(res => uiModal({
+    title: 'Remove your answers', confirmLabel: 'Remove ticked',
+    html: '<div style="display:grid;gap:6px;margin:6px 0 12px">' + own.map((x, i) =>
+      `<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" data-qp-rm="${i}"><span>${escapeHtml(x)}</span></label>`).join('') + '</div>',
+    onConfirm: (root) => { res(own.filter((x, i) => !root.querySelector(`[data-qp-rm="${i}"]`).checked)); return true; }
+  }).then(ok => { if (!ok) res(null); }));
+  if (!kept || kept.length === own.length) return;
+  state.quickPicks = Object.assign({}, state.quickPicks || {});
+  state.quickPicks[qpOwnKey(key)] = kept;
+  persistState();
+  qpRefresh();
+}
+// After the business's own list changes, rebuild every drop-down on the screen.
+function qpRefresh() {
+  document.querySelectorAll('.qp-select').forEach(s => s.remove());
+  document.querySelectorAll('[data-qp-done]').forEach(el => { delete el.dataset.qpDone; });
+  qpEnhance(document);
+}
+function qpEnhance(root) {
+  QP_FIELDS.forEach(([sel, key, mode]) => {
+    (root || document).querySelectorAll(sel).forEach(el => {
+      if (el.dataset.qpDone) return;
+      el.dataset.qpDone = '1';
+      const inner = qpSelectHtml(key);
+      if (!inner) return;
+      const s = document.createElement('select');
+      s.className = 'qp-select';
+      s.setAttribute('aria-label', 'Common answers');
+      s.disabled = el.disabled;
+      s.innerHTML = inner;
+      el.insertAdjacentElement('afterend', s);
+      s.addEventListener('change', async () => {
+        const v = s.value; s.value = '';
+        if (!v) return;
+        if (v === '__add') return qpAdd(key, el);
+        if (v === '__remove') return qpRemove(key);
+        el.value = qpApply(el.value, v, mode || QP_LISTS[key].mode);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.focus();
+        try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {}
+      });
+    });
+  });
+}
+(function qpStart() {
+  if (typeof MutationObserver === 'undefined' || typeof document === 'undefined') return;
+  let queued = false;
+  const run = () => { queued = false; qpEnhance(document); };
+  const go = () => {
+    new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } })
+      .observe(document.body, { childList: true, subtree: true });
+    run();
+  };
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+})();
+
 // ===== Saved letters library =====
 function newId(prefix) { return (prefix || 'L') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
@@ -1909,6 +2092,7 @@ function buildStateBlob() {
     courseRules: state.courseRules,
     documents: state.documents,
     priceLists: state.priceLists,
+    quickPicks: state.quickPicks,
     staffMode: state.staffMode,
     staffSessionStart: state.staffSessionStart
   };
@@ -1948,6 +2132,7 @@ function applyStateBlob(s) {
     if (Array.isArray(s.problems)) state.problems = s.problems;
     if (Array.isArray(s.letters)) state.letters = s.letters;
     if (Array.isArray(s.staff)) state.staff = s.staff;
+    if (s.quickPicks && typeof s.quickPicks === 'object' && !Array.isArray(s.quickPicks)) state.quickPicks = s.quickPicks;
     if (Array.isArray(s.training)) state.training = s.training;
     if (Array.isArray(s.signoffs)) state.signoffs = s.signoffs;
     if (Array.isArray(s.seenNotices)) state.seenNotices = s.seenNotices;
@@ -5388,6 +5573,7 @@ function exportBackup() {
     courseRules: state.courseRules,
     documents: state.documents,
     priceLists: state.priceLists,
+    quickPicks: state.quickPicks,
     claims: state.claims,
     bills: state.bills,
     onboardingComplete: state.onboardingComplete
@@ -5417,6 +5603,7 @@ function importBackup(file) {
     state.documents = Array.isArray(data.documents) ? data.documents : [];
     state.claims = Array.isArray(data.claims) ? data.claims : [];
     state.bills = Array.isArray(data.bills) ? data.bills : [];
+    state.quickPicks = (data.quickPicks && typeof data.quickPicks === 'object' && !Array.isArray(data.quickPicks)) ? data.quickPicks : {};
     state.onboardingComplete = !!data.onboardingComplete;
     state.currentLetter = null;
     state.activeTab = state.onboardingComplete ? 'chat' : 'onboarding';
