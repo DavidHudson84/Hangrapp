@@ -1050,6 +1050,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <!-- One sign-in across the Hangr apps (single login step 3): keeps the session in a cookie on .hangr.au -->
 <script src="https://ops.hangr.au/shared/hangr.js?v=20261211a"></script>
+<script async src="https://ops.hangr.au/shared/messages.js?v=20261223a"></script>
 
 <script>
 const state = {
@@ -12606,6 +12607,9 @@ function renderHangrApps() {
   if (!el || el.dataset.done) return;
   el.dataset.done = '1';
   sb.auth.getSession().then(({ data }) => window.HangrAuth.switcher(el, 'consultant', data.session && data.session.access_token));
+  // staff announcements, full screen after sign-in (ops.hangr.au/shared/messages.js); other businesses get nothing until theirs is on
+  const m = { app: 'consultant', token: async () => { const { data } = await sb.auth.getSession(); return data.session && data.session.access_token; } };
+  window.HangrMessages ? HangrMessages.check(m) : (window.HangrMessagesPending = m);
 }
 
 // ===== Two-factor authentication (TOTP) =====
